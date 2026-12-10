@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFE Arquitectura y Valuación · Avalúos en Cuernavaca</title>
+<meta name="description" content="Avalúos, peritajes, arquitectura y trámites inmobiliarios en Cuernavaca, Morelos. Te explicamos qué avalúo necesitas y te atendemos por WhatsApp.">
+<meta name="theme-color" content="#FFFCFC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2065%2063%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M29.8481%2031.6711H20.5582H16.0021H14.3574V62.6311H20.5582V37.872H29.8481V31.6711Z%22%20fill%3D%22%233C532F%22/%3E%3Cpath%20d%3D%22M51.6507%2056.4302H36.0044V62.6311H51.6507V56.4302Z%22%20fill%3D%22%233C532F%22/%3E%3Cpath%20d%3D%22M51.6507%2031.6711H36.0044V37.872H51.6507V31.6711Z%22%20fill%3D%22%233C532F%22/%3E%3Cpath%20d%3D%22M32.4258%200L0.577637%2028.2484V62.6311H6.77836V50.2071H58.0733V62.6311H64.274V29.093L32.4258%200ZM58.0733%2044.0284H6.77836V31.6489L32.3592%208.42341L58.0733%2031.7823V44.0284Z%22%20fill%3D%22%233C532F%22/%3E%3C/svg%3E">
+<!-- Tipografías: Montserrat (marca) y Satoshi (complementaria, Fontshare). Outfit es respaldo si Satoshi no carga. -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+<style>
+:root{
+  --olive:#3C532F; --dusty:#5A6749; --amber:#FFCC01; --snow:#FFFCFC; --whip:#FFF1D0; --carbon:#1A1B17;
+  --line:rgba(26,27,23,.14); --line-light:rgba(255,252,252,.22);
+  --display:'Montserrat',system-ui,sans-serif;
+  --body:'Satoshi','Outfit',system-ui,sans-serif;
+  --mono:'Satoshi','Outfit',system-ui,sans-serif; /* etiquetas: Satoshi Medium en mayúsculas, según la guía de identidad */
+  --wrap:1200px; --pad:clamp(20px,5vw,64px);
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--snow);color:var(--carbon);font-family:var(--body);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(96px,14vw,176px) 0}
+.label{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:16px;align-items:center}
+.label::after{content:"";height:1px;flex:1;background:currentColor;opacity:.25}
+.h2{font-family:var(--display);font-weight:800;font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;margin:28px 0 0}
+.lead{font-size:clamp(20px,2.2vw,24px);line-height:1.5;max-width:30ch;margin-top:28px;opacity:.82}
+.muted{opacity:.72}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 26px;border-radius:999px;font-family:var(--body);font-weight:500;font-size:18px;line-height:1;transition:transform .35s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translate(3px,-3px)}
+.btn:active{transform:scale(.97)}
+.btn--amber{background:var(--amber);color:var(--carbon)}
+.btn--amber:hover{background:#ffd633}
+.btn--dark{background:var(--carbon);color:var(--snow)}
+.btn--light{background:var(--snow);color:var(--carbon)}
+.btn--line{box-shadow:inset 0 0 0 1.5px currentColor}
+.btn--line:hover{background:var(--carbon);color:var(--snow);box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+
+/* "Ver más": se abre con grid 0fr → 1fr */
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.more>div{overflow:hidden}
+.more.is-open{grid-template-rows:1fr}
+.more-inner{padding-top:32px}
+.toggle{display:inline-flex;align-items:center;gap:12px;margin-top:32px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:10px 0;border-bottom:1.5px solid currentColor}
+.plus{position:relative;width:14px;height:14px;flex:none}
+.plus::before,.plus::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.plus::after{transform:rotate(90deg)}
+[aria-expanded="true"] .plus::after{transform:rotate(0)}
+
+/* Aparición al hacer scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.split.in .w>span{transform:none}
+
+/* Navegación */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:transform .45s var(--ease),background .3s,box-shadow .3s}
+.nav.is-hidden{transform:translateY(-100%)}
+.nav.is-solid{background:rgba(255,252,252,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;max-width:none}
+.nav .logo{width:96px}
+.nav-links{display:flex;gap:36px;font-weight:500;font-size:17px}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1.5px;background:currentColor;transition:right .35s var(--ease)}
+.nav-links a:hover::after{right:0}
+.menu-btn{display:none;width:48px;height:48px;border-radius:50%;background:var(--carbon);color:var(--snow);align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+.mobile-menu{position:fixed;inset:0;z-index:60;background:var(--carbon);color:var(--snow);padding:28px var(--pad);display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .6s var(--ease)}
+.mobile-menu.is-open{transform:none}
+.mobile-menu .top{display:flex;justify-content:space-between;align-items:center;height:56px}
+.mobile-menu nav{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.mobile-menu nav a{font-family:var(--display);font-weight:800;font-size:clamp(36px,10vw,56px);letter-spacing:-.03em;line-height:1.15}
+.mobile-menu .btn{margin-top:40px;align-self:flex-start}
+
+/* HERO */
+.hero{position:relative;background:var(--snow)}
+.hero-sticky{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.phrase{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,16px);padding:0 var(--pad);font-family:var(--display);font-weight:800;font-size:clamp(28px,3.9vw,62px);letter-spacing:-.04em;line-height:1}
+.phrase .word{transform:translateX(calc(var(--dir) * (1 - var(--intro,1)) * 40px));opacity:var(--intro,1);transition:transform 1.2s var(--ease),opacity 1.2s var(--ease)}
+.tiles{display:flex;align-items:center;justify-content:center;height:64vh}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile{position:relative;overflow:hidden;flex:none;width:0;height:0;margin:0;border-radius:2px;
+  transition:width 1s var(--ease),height 1s var(--ease),margin 1s var(--ease)}
+.tile .frame{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.tile .frame.on{opacity:1}
+.frame svg{position:absolute}
+.frame--iso{background:var(--whip)}
+.frame--iso svg{width:2.4em;left:50%;top:50%;transform:translate(-50%,-48%)}
+.tile--center .frame--iso svg{width:120%;left:50%;top:50%;transform:translate(-46%,-46%)}
+.frame--isotipo{background:var(--amber);display:grid;place-items:center}
+.frame--isotipo svg{position:static;width:58%;max-width:180px}
+.frame--plano{background:var(--olive);background-image:linear-gradient(var(--line-light) 1px,transparent 1px),linear-gradient(90deg,var(--line-light) 1px,transparent 1px);background-size:.25em .25em;display:grid;place-items:center}
+.frame--plano svg{position:static;width:56%;max-width:180px}
+.frame--dark{background:var(--carbon)}
+.frame--dark svg{width:2.2em;left:50%;top:50%;transform:translate(-50%,-50%)}
+.frame--final{background:var(--olive);display:grid;place-items:center}
+.frame--final svg{position:static;width:64%;max-width:180px}
+.hero-foot{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(28px,5vh,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero-foot h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.05}
+.hero-foot p{margin-top:12px;max-width:34ch;opacity:.75}
+.hero-foot .btns{margin-top:0}
+.hero-hint{position:absolute;top:calc(50% + clamp(70px,9vw,140px));left:0;right:0;text-align:center;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:calc(.5 - var(--p))}
+
+/* Presentación */
+.intro{background:var(--whip)}
+.intro-text{font-size:clamp(26px,3.4vw,42px);line-height:1.25;letter-spacing:-.015em;max-width:22ch;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.stat{border-top:1.5px solid var(--carbon);padding-top:20px}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(36px,4vw,56px);color:var(--olive);letter-spacing:-.03em;line-height:1.1}
+.stat span{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+.pending{background:rgba(255,204,1,.35);padding:0 4px;border-radius:3px}
+
+/* 01 Qué es */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,8vw,120px);align-items:end}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.fact{border-top:1.5px solid var(--carbon);padding-top:18px}
+.fact b{font-family:var(--display);font-weight:800;font-size:clamp(36px,4.6vw,60px);color:var(--olive);letter-spacing:-.03em;line-height:1}
+.fact p{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.7;margin-top:10px}
+.prose p+p{margin-top:18px}
+.prose{max-width:58ch}
+
+/* 02 Guía */
+.guide{background:var(--whip)}
+.choices{display:grid;grid-template-columns:repeat(6,1fr);margin-top:56px;background:var(--snow);border-radius:22px;padding:8px;box-shadow:0 1px 0 var(--line),0 12px 32px rgba(26,27,23,.06)}
+.choice{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 36px 16px 20px;text-align:left;border-radius:14px;transition:background .3s,color .3s}
+.choice+.choice::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:1px;background:var(--line);transition:opacity .3s}
+.choice b{font-weight:700;font-size:17px;letter-spacing:-.005em}
+.choice span{font-size:13.5px;line-height:1.35;opacity:.6}
+.choice i{position:absolute;right:16px;top:22px;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.45;transition:transform .35s var(--ease),opacity .3s}
+.choice:hover{background:var(--whip)}
+.choice:hover i{opacity:1}
+.choice[aria-selected="true"]{background:var(--carbon);color:var(--snow)}
+.choice[aria-selected="true"] span{opacity:.7}
+.choice[aria-selected="true"] i{transform:rotate(-45deg);opacity:1;border-color:var(--amber)}
+.choice[aria-selected="true"]::before,.choice[aria-selected="true"]+.choice::before{opacity:0}
+.answer{margin-top:24px;background:var(--snow);border-radius:32px;padding:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.answer .kicker{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.answer h3{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,64px);letter-spacing:-.035em;line-height:1;margin-top:14px}
+.answer .who{display:inline-block;margin-top:20px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;background:var(--whip);color:var(--olive);padding:8px 14px;border-radius:999px}
+.answer .desc{font-size:clamp(20px,2vw,23px);max-width:38ch;margin-top:24px}
+.answer ul{list-style:none;max-width:60ch}
+.answer li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:160px 1fr;gap:20px}
+.answer li b{font-family:var(--mono);font-weight:500;font-weight:400;font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.6;padding-top:5px}
+.note{margin-top:18px;font-size:15px;padding:14px 18px;background:var(--whip);border-radius:14px;max-width:60ch}
+.answer-body{transition:opacity .35s,transform .45s var(--ease)}
+.answer-body.swap{opacity:0;transform:translateY(12px)}
+.answer-iso{position:absolute;right:-50px;top:56px;width:min(36%,440px);pointer-events:none}
+.answer ul,.answer .note{position:relative;z-index:1}
+.docs{margin-top:24px;border-radius:32px;background:var(--carbon);color:var(--snow);padding:clamp(28px,4vw,48px)}
+.docs-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left}
+.docs-head h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.docs ol{list-style:none;counter-reset:d;columns:2;column-gap:48px}
+.docs li{counter-increment:d;padding:12px 0;border-top:1px solid var(--line-light);break-inside:avoid;display:flex;gap:16px}
+.docs li::before{content:counter(d,decimal-leading-zero);font-family:var(--mono);font-weight:500;font-size:13px;color:var(--amber);padding-top:3px}
+.circle{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--amber);color:var(--carbon)}
+
+/* 03 Cómo funciona */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);margin-top:72px;position:relative}
+.steps::before{content:"";position:absolute;top:0;left:0;height:1.5px;background:var(--carbon);width:calc(var(--line-p,0) * 100%);transition:width 1.6s var(--ease)}
+.step{padding-top:28px}
+.step .n{font-family:var(--display);font-weight:800;font-size:clamp(56px,6vw,88px);color:var(--olive);line-height:1;letter-spacing:-.04em}
+.step h3{font-family:var(--display);font-weight:700;font-size:23px;margin-top:16px;letter-spacing:-.01em}
+.step p{margin-top:10px;font-size:17px;opacity:.75}
+
+/* 04 Servicios */
+.services{background:var(--carbon);color:var(--snow)}
+.svc-grid{display:grid;grid-template-columns:1fr 420px;gap:clamp(40px,6vw,96px);margin-top:64px;align-items:start}
+.svc-list{border-bottom:1px solid var(--line-light)}
+.svc{border-top:1px solid var(--line-light)}
+.svc-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;text-align:left}
+.svc-head span:first-child{font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;transition:transform .4s var(--ease),color .3s}
+.svc-head:hover span:first-child{transform:translateX(10px);color:var(--amber)}
+.svc .more-inner{padding:0 0 28px;max-width:48ch;opacity:.8}
+.svc .more-inner a{display:inline-flex;gap:8px;margin-top:14px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);opacity:1}
+.svc-visual{position:sticky;top:120px;aspect-ratio:4/5;border-radius:28px;background:var(--whip);overflow:hidden;display:grid;place-items:center}
+.svc-visual svg{width:120%;max-width:none;transition:transform 1s var(--ease)}
+
+/* Llamada ámbar */
+.cta{background:var(--amber);overflow:hidden}
+.cta .wrap{padding-top:clamp(80px,10vw,128px);padding-bottom:clamp(80px,10vw,128px)}
+.cta h2{font-family:var(--display);font-weight:800;font-size:clamp(48px,8vw,120px);line-height:.92;letter-spacing:-.045em}
+.marquee{border-top:1.5px solid var(--carbon);padding:18px 0;white-space:nowrap;overflow:hidden;font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.marquee div{display:inline-block;animation:slide 40s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* 05 Preguntas */
+.faq-grid{display:grid;grid-template-columns:360px 1fr;gap:clamp(40px,7vw,112px);margin-top:28px}
+.faq-list{border-bottom:1px solid var(--line)}
+.q{border-top:1px solid var(--line)}
+.q-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;text-align:left;font-size:clamp(20px,2vw,23px);font-weight:500}
+.q .more-inner{padding:0 0 28px;max-width:56ch;opacity:.78}
+
+/* 06 Aliados */
+.allies{background:var(--olive);color:var(--snow)}
+.allies .toggle{color:var(--snow)}
+.ally-list{list-style:none;border-bottom:1px solid var(--line-light);max-width:760px}
+.ally-list li{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line-light)}
+.ally-list b{font-family:var(--mono);font-weight:500;font-weight:400;font-size:13px;color:var(--amber);padding-top:4px}
+.creds{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.65;margin-top:24px;line-height:1.7}
+
+/* 07 Contacto */
+.contact{background:var(--carbon);color:var(--snow)}
+.contact-grid{display:grid;grid-template-columns:1fr 440px;gap:clamp(40px,7vw,112px);margin-top:28px;align-items:end}
+.data div{padding:20px 0;border-top:1px solid var(--line-light)}
+.data a{border-bottom:1px solid var(--line-light)}
+.data b{display:block;font-family:var(--mono);font-weight:500;font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.map{position:relative;margin-top:72px;border-radius:28px;overflow:hidden;height:360px;background:#26271f}
+.map iframe{position:relative;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
+.map-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.6;background-image:linear-gradient(var(--line-light) 1px,transparent 1px),linear-gradient(90deg,var(--line-light) 1px,transparent 1px);background-size:32px 32px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:96px;padding:32px 0 40px;border-top:1px solid var(--line-light);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.footer .logo{width:96px}
+.logo--light path{fill:var(--snow)}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:999px;background:var(--carbon);color:var(--snow);font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(220%);transition:transform .6s var(--ease)}
+.wa-float.show{transform:none}
+
+/* Responsivo */
+@media (max-width:980px){
+  .nav-links,.nav .btn{display:none}
+  .menu-btn{display:flex}
+  .two,.svc-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .svc-visual{display:none}
+  .answer-iso{display:none}
+  .choices{grid-template-columns:repeat(3,1fr)}
+  .choice:nth-child(3n+1)::before{opacity:0}
+}
+@media (max-width:640px){
+  body{font-size:18px}
+  .hero{height:auto}
+  .hero-sticky{position:relative;height:auto;min-height:100svh;justify-content:flex-start;padding-top:128px}
+  .phrase{flex-direction:column;gap:14px;font-size:clamp(32px,10vw,52px)}
+  .tiles{height:48vh}
+  .hero-foot{position:relative;flex-direction:column;align-items:flex-start;padding-top:48px;opacity:1}
+  .hero-foot .btns{width:100%}
+  .hero-foot .btn{flex:1;justify-content:center}
+  .hero-hint{display:none}
+  .stats,.facts{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .answer li{grid-template-columns:1fr;gap:4px}
+  .docs ol{columns:1}
+  .choices{grid-template-columns:1fr 1fr}
+  .choice:nth-child(odd)::before{opacity:0}
+  .choice:nth-child(3n+1)::before{opacity:1}
+  .choice:nth-child(odd)::before{opacity:0}
+  .wa-float span{display:none}
+  .wa-float{padding:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal,.split .w>span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVEGACIÓN ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="AFE Arquitectura y Valuación, inicio"><svg role="img" aria-label="AFE Arquitectura y Valuación" width="100%" viewBox="0 0 124 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.8481 31.6711H20.5582H16.0021H14.3574V62.6311H20.5582V37.872H29.8481V31.6711Z" fill="#78816D"/>
+<path d="M51.6507 56.4302H36.0044V62.6311H51.6507V56.4302Z" fill="#DADBD6"/>
+<path d="M51.6507 31.6711H36.0044V37.872H51.6507V31.6711Z" fill="#DADBD6"/>
+<path d="M32.4258 0L0.577637 28.2484V62.6311H6.77836V50.2071H58.0733V62.6311H64.274V29.093L32.4258 0ZM58.0733 44.0284H6.77836V31.6489L32.3592 8.42341L58.0733 31.7823V44.0284Z" fill="#3C532F"/>
+<path d="M94.0775 29.0042L94.0331 34.116H77.0978V43.8507H92.4329V48.9181H77.0978V62.7645H71.4082V29.0042H94.0775Z" fill="#3C532F"/>
+<path d="M123.259 29.0042V34.116H104.835V43.2728H121.325V48.3402H104.835V57.6526H123.837V62.7645H99.145V29.0042H123.259Z" fill="#3C532F"/>
+<path d="M3.33373 72.4991H1.33349L1.00012 73.3437H0L1.86689 69.032H2.867L4.71167 73.3437H3.6671L3.33373 72.4991ZM3.00035 71.7212L2.33361 70.0543L1.64464 71.7212H3.00035Z" fill="#667356"/>
+<path d="M9.62353 73.3437L8.93456 72.1213H7.93444V73.3437H6.95654V69.032H8.82343C9.9569 69.032 10.6014 69.5654 10.6014 70.5211C10.6014 71.1878 10.3125 71.6768 9.80132 71.9213L10.7125 73.3437H9.6013H9.62353ZM7.95666 71.2989H8.84565C9.37905 71.2989 9.6902 71.0545 9.6902 70.5655C9.6902 70.0766 9.37905 69.8543 8.84565 69.8543H7.95666V71.3212V71.2989Z" fill="#667356"/>
+<path d="M17.2019 73.8549C16.8686 74.1438 16.4019 74.3216 15.9796 74.3216C15.4017 74.3216 14.8906 73.966 14.6016 73.3659C13.3126 73.3437 12.3569 72.388 12.3569 71.1656C12.3569 69.9432 13.3571 68.9875 14.6683 68.9875C15.9796 68.9875 16.9797 69.921 16.9797 71.1656C16.9797 72.1213 16.3796 72.8992 15.5129 73.2326C15.6907 73.4326 15.8907 73.566 16.0907 73.566C16.2907 73.566 16.5797 73.4326 16.8464 73.2326L17.2019 73.8771V73.8549ZM14.6905 72.5436C15.4017 72.5436 16.0018 71.9435 16.0018 71.1879C16.0018 70.4322 15.424 69.8543 14.6905 69.8543C13.9571 69.8543 13.3571 70.4322 13.3571 71.1879C13.3571 71.9435 13.9571 72.5436 14.6905 72.5436Z" fill="#667356"/>
+<path d="M20.78 72.5436C21.3579 72.5436 21.7357 72.1657 21.7357 71.5434V69.032H22.7136V71.5434C22.7136 72.6769 21.9579 73.3881 20.78 73.3881C19.6021 73.3881 18.8242 72.6769 18.8242 71.5434V69.032H19.8021V71.5434C19.8021 72.1657 20.2022 72.5436 20.78 72.5436Z" fill="#667356"/>
+<path d="M25.7806 69.032V73.3437H24.8027V69.032H25.7806Z" fill="#667356"/>
+<path d="M31.137 69.032V69.8543H29.8258V73.3437H28.8479V69.8543H27.5366V69.032H31.137Z" fill="#667356"/>
+<path d="M36.1819 69.032V69.8321H33.8705V70.7656H35.9374V71.5657H33.8705V72.5214H36.2485V73.3215H32.8926V69.0098H36.1819V69.032Z" fill="#667356"/>
+<path d="M40.2269 69.8321C39.4935 69.8321 38.9156 70.4099 38.9156 71.1656C38.9156 71.9213 39.4935 72.4991 40.2269 72.4991C40.6047 72.4991 41.0492 72.2991 41.3382 71.988L41.916 72.6103C41.4715 73.077 40.8048 73.3881 40.1825 73.3881C38.8934 73.3881 37.9155 72.4325 37.9155 71.1879C37.9155 69.9432 38.9156 69.0098 40.2047 69.0098C40.827 69.0098 41.4715 69.2765 41.8938 69.721L41.3382 70.41C41.0492 70.0766 40.627 69.8543 40.2269 69.8543V69.8321Z" fill="#667356"/>
+<path d="M46.9168 69.032V69.8543H45.6056V73.3437H44.6277V69.8543H43.3164V69.032H46.9168Z" fill="#667356"/>
+<path d="M50.5393 72.5436C51.1171 72.5436 51.4949 72.1657 51.4949 71.5434V69.032H52.4728V71.5434C52.4728 72.6769 51.7172 73.3881 50.5393 73.3881C49.3614 73.3881 48.5835 72.6769 48.5835 71.5434V69.032H49.5614V71.5434C49.5614 72.1657 49.9614 72.5436 50.5393 72.5436Z" fill="#667356"/>
+<path d="M57.229 73.3437L56.54 72.1213H55.5399V73.3437H54.562V69.032H56.4289C57.5624 69.032 58.2069 69.5654 58.2069 70.5211C58.2069 71.1878 57.918 71.6768 57.4068 71.9213L58.318 73.3437H57.2068H57.229ZM55.5621 71.2989H56.4511C56.9845 71.2989 57.2957 71.0545 57.2957 70.5655C57.2957 70.0766 56.9845 69.8543 56.4511 69.8543H55.5621V71.3212V71.2989Z" fill="#667356"/>
+<path d="M63.1184 72.4991H61.1182L60.7848 73.3437H59.7847L61.6516 69.032H62.6517L64.4963 73.3437H63.4518L63.1184 72.4991ZM62.8072 71.7212L62.1405 70.0543L61.4515 71.7212H62.8072Z" fill="#667356"/>
+<path d="M71.3193 71.9435V73.3437H70.3414V71.9657L68.7412 69.032H69.7191L70.8303 70.9656L71.8971 69.032H72.875L71.2971 71.9435H71.3193Z" fill="#667356"/>
+<path d="M78.2316 69.032L79.4095 72.2769L80.5874 69.032H81.5875L79.8762 73.3437H78.8761L77.187 69.032H78.2316Z" fill="#667356"/>
+<path d="M85.8103 72.4991H83.81L83.4767 73.3437H82.4766L84.3434 69.032H85.3436L87.1882 73.3437H86.1437L85.8103 72.4991ZM85.4991 71.7212L84.8324 70.0543L84.1434 71.7212H85.4991Z" fill="#667356"/>
+<path d="M89.8548 69.032V72.4991H91.6995V73.3437H88.877V69.032H89.8548Z" fill="#667356"/>
+<path d="M95.3889 72.5436C95.9667 72.5436 96.3446 72.1657 96.3446 71.5434V69.032H97.3225V71.5434C97.3225 72.6769 96.5668 73.3881 95.3889 73.3881C94.211 73.3881 93.4331 72.6769 93.4331 71.5434V69.032H94.411V71.5434C94.411 72.1657 94.811 72.5436 95.3889 72.5436Z" fill="#667356"/>
+<path d="M102.145 72.4991H100.145L99.8116 73.3437H98.8115L100.678 69.032H101.679L103.523 73.3437H102.479L102.145 72.4991ZM101.834 71.7212L101.167 70.0543L100.478 71.7212H101.834Z" fill="#667356"/>
+<path d="M107.079 69.8321C106.346 69.8321 105.768 70.4099 105.768 71.1656C105.768 71.9213 106.346 72.4991 107.079 72.4991C107.457 72.4991 107.902 72.2991 108.191 71.988L108.769 72.6103C108.324 73.077 107.657 73.3881 107.035 73.3881C105.746 73.3881 104.768 72.4325 104.768 71.1879C104.768 69.9432 105.768 69.0098 107.057 69.0098C107.68 69.0098 108.324 69.2765 108.746 69.721L108.191 70.41C107.902 70.0766 107.479 69.8543 107.079 69.8543V69.8321Z" fill="#667356"/>
+<path d="M111.569 69.032V73.3437H110.591V69.032H111.569Z" fill="#667356"/>
+<path d="M118.058 71.1879C118.058 72.4325 117.058 73.3882 115.747 73.3882C114.436 73.3882 113.436 72.4325 113.436 71.1879C113.436 69.9433 114.436 69.0098 115.747 69.0098C117.058 69.0098 118.058 69.9433 118.058 71.1879ZM114.436 71.1879C114.436 71.9436 115.036 72.5437 115.769 72.5437C116.503 72.5437 117.08 71.9436 117.08 71.1879C117.08 70.4322 116.503 69.8544 115.769 69.8544C115.036 69.8544 114.436 70.4322 114.436 71.1879ZM116.747 67.9652L115.969 68.632H115.214L115.858 67.6318L116.747 67.9652Z" fill="#667356"/>
+<path d="M120.814 69.032L122.903 71.8102V69.032H123.837V73.3437H122.948L120.859 70.5878V73.3437H119.925V69.032H120.814Z" fill="#667356"/>
+</svg></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#tramites">Trámites</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--dark" data-wa="Hola, quiero información sobre un avalúo." href="#">WhatsApp <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="menu-btn" id="menuOpen" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="top">
+    <span class="logo logo--light" style="width:88px"><svg role="img" aria-label="AFE Arquitectura y Valuación" width="100%" viewBox="0 0 124 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.8481 31.6711H20.5582H16.0021H14.3574V62.6311H20.5582V37.872H29.8481V31.6711Z" fill="#78816D"/>
+<path d="M51.6507 56.4302H36.0044V62.6311H51.6507V56.4302Z" fill="#DADBD6"/>
+<path d="M51.6507 31.6711H36.0044V37.872H51.6507V31.6711Z" fill="#DADBD6"/>
+<path d="M32.4258 0L0.577637 28.2484V62.6311H6.77836V50.2071H58.0733V62.6311H64.274V29.093L32.4258 0ZM58.0733 44.0284H6.77836V31.6489L32.3592 8.42341L58.0733 31.7823V44.0284Z" fill="#3C532F"/>
+<path d="M94.0775 29.0042L94.0331 34.116H77.0978V43.8507H92.4329V48.9181H77.0978V62.7645H71.4082V29.0042H94.0775Z" fill="#3C532F"/>
+<path d="M123.259 29.0042V34.116H104.835V43.2728H121.325V48.3402H104.835V57.6526H123.837V62.7645H99.145V29.0042H123.259Z" fill="#3C532F"/>
+<path d="M3.33373 72.4991H1.33349L1.00012 73.3437H0L1.86689 69.032H2.867L4.71167 73.3437H3.6671L3.33373 72.4991ZM3.00035 71.7212L2.33361 70.0543L1.64464 71.7212H3.00035Z" fill="#667356"/>
+<path d="M9.62353 73.3437L8.93456 72.1213H7.93444V73.3437H6.95654V69.032H8.82343C9.9569 69.032 10.6014 69.5654 10.6014 70.5211C10.6014 71.1878 10.3125 71.6768 9.80132 71.9213L10.7125 73.3437H9.6013H9.62353ZM7.95666 71.2989H8.84565C9.37905 71.2989 9.6902 71.0545 9.6902 70.5655C9.6902 70.0766 9.37905 69.8543 8.84565 69.8543H7.95666V71.3212V71.2989Z" fill="#667356"/>
+<path d="M17.2019 73.8549C16.8686 74.1438 16.4019 74.3216 15.9796 74.3216C15.4017 74.3216 14.8906 73.966 14.6016 73.3659C13.3126 73.3437 12.3569 72.388 12.3569 71.1656C12.3569 69.9432 13.3571 68.9875 14.6683 68.9875C15.9796 68.9875 16.9797 69.921 16.9797 71.1656C16.9797 72.1213 16.3796 72.8992 15.5129 73.2326C15.6907 73.4326 15.8907 73.566 16.0907 73.566C16.2907 73.566 16.5797 73.4326 16.8464 73.2326L17.2019 73.8771V73.8549ZM14.6905 72.5436C15.4017 72.5436 16.0018 71.9435 16.0018 71.1879C16.0018 70.4322 15.424 69.8543 14.6905 69.8543C13.9571 69.8543 13.3571 70.4322 13.3571 71.1879C13.3571 71.9435 13.9571 72.5436 14.6905 72.5436Z" fill="#667356"/>
+<path d="M20.78 72.5436C21.3579 72.5436 21.7357 72.1657 21.7357 71.5434V69.032H22.7136V71.5434C22.7136 72.6769 21.9579 73.3881 20.78 73.3881C19.6021 73.3881 18.8242 72.6769 18.8242 71.5434V69.032H19.8021V71.5434C19.8021 72.1657 20.2022 72.5436 20.78 72.5436Z" fill="#667356"/>
+<path d="M25.7806 69.032V73.3437H24.8027V69.032H25.7806Z" fill="#667356"/>
+<path d="M31.137 69.032V69.8543H29.8258V73.3437H28.8479V69.8543H27.5366V69.032H31.137Z" fill="#667356"/>
+<path d="M36.1819 69.032V69.8321H33.8705V70.7656H35.9374V71.5657H33.8705V72.5214H36.2485V73.3215H32.8926V69.0098H36.1819V69.032Z" fill="#667356"/>
+<path d="M40.2269 69.8321C39.4935 69.8321 38.9156 70.4099 38.9156 71.1656C38.9156 71.9213 39.4935 72.4991 40.2269 72.4991C40.6047 72.4991 41.0492 72.2991 41.3382 71.988L41.916 72.6103C41.4715 73.077 40.8048 73.3881 40.1825 73.3881C38.8934 73.3881 37.9155 72.4325 37.9155 71.1879C37.9155 69.9432 38.9156 69.0098 40.2047 69.0098C40.827 69.0098 41.4715 69.2765 41.8938 69.721L41.3382 70.41C41.0492 70.0766 40.627 69.8543 40.2269 69.8543V69.8321Z" fill="#667356"/>
+<path d="M46.9168 69.032V69.8543H45.6056V73.3437H44.6277V69.8543H43.3164V69.032H46.9168Z" fill="#667356"/>
+<path d="M50.5393 72.5436C51.1171 72.5436 51.4949 72.1657 51.4949 71.5434V69.032H52.4728V71.5434C52.4728 72.6769 51.7172 73.3881 50.5393 73.3881C49.3614 73.3881 48.5835 72.6769 48.5835 71.5434V69.032H49.5614V71.5434C49.5614 72.1657 49.9614 72.5436 50.5393 72.5436Z" fill="#667356"/>
+<path d="M57.229 73.3437L56.54 72.1213H55.5399V73.3437H54.562V69.032H56.4289C57.5624 69.032 58.2069 69.5654 58.2069 70.5211C58.2069 71.1878 57.918 71.6768 57.4068 71.9213L58.318 73.3437H57.2068H57.229ZM55.5621 71.2989H56.4511C56.9845 71.2989 57.2957 71.0545 57.2957 70.5655C57.2957 70.0766 56.9845 69.8543 56.4511 69.8543H55.5621V71.3212V71.2989Z" fill="#667356"/>
+<path d="M63.1184 72.4991H61.1182L60.7848 73.3437H59.7847L61.6516 69.032H62.6517L64.4963 73.3437H63.4518L63.1184 72.4991ZM62.8072 71.7212L62.1405 70.0543L61.4515 71.7212H62.8072Z" fill="#667356"/>
+<path d="M71.3193 71.9435V73.3437H70.3414V71.9657L68.7412 69.032H69.7191L70.8303 70.9656L71.8971 69.032H72.875L71.2971 71.9435H71.3193Z" fill="#667356"/>
+<path d="M78.2316 69.032L79.4095 72.2769L80.5874 69.032H81.5875L79.8762 73.3437H78.8761L77.187 69.032H78.2316Z" fill="#667356"/>
+<path d="M85.8103 72.4991H83.81L83.4767 73.3437H82.4766L84.3434 69.032H85.3436L87.1882 73.3437H86.1437L85.8103 72.4991ZM85.4991 71.7212L84.8324 70.0543L84.1434 71.7212H85.4991Z" fill="#667356"/>
+<path d="M89.8548 69.032V72.4991H91.6995V73.3437H88.877V69.032H89.8548Z" fill="#667356"/>
+<path d="M95.3889 72.5436C95.9667 72.5436 96.3446 72.1657 96.3446 71.5434V69.032H97.3225V71.5434C97.3225 72.6769 96.5668 73.3881 95.3889 73.3881C94.211 73.3881 93.4331 72.6769 93.4331 71.5434V69.032H94.411V71.5434C94.411 72.1657 94.811 72.5436 95.3889 72.5436Z" fill="#667356"/>
+<path d="M102.145 72.4991H100.145L99.8116 73.3437H98.8115L100.678 69.032H101.679L103.523 73.3437H102.479L102.145 72.4991ZM101.834 71.7212L101.167 70.0543L100.478 71.7212H101.834Z" fill="#667356"/>
+<path d="M107.079 69.8321C106.346 69.8321 105.768 70.4099 105.768 71.1656C105.768 71.9213 106.346 72.4991 107.079 72.4991C107.457 72.4991 107.902 72.2991 108.191 71.988L108.769 72.6103C108.324 73.077 107.657 73.3881 107.035 73.3881C105.746 73.3881 104.768 72.4325 104.768 71.1879C104.768 69.9432 105.768 69.0098 107.057 69.0098C107.68 69.0098 108.324 69.2765 108.746 69.721L108.191 70.41C107.902 70.0766 107.479 69.8543 107.079 69.8543V69.8321Z" fill="#667356"/>
+<path d="M111.569 69.032V73.3437H110.591V69.032H111.569Z" fill="#667356"/>
+<path d="M118.058 71.1879C118.058 72.4325 117.058 73.3882 115.747 73.3882C114.436 73.3882 113.436 72.4325 113.436 71.1879C113.436 69.9433 114.436 69.0098 115.747 69.0098C117.058 69.0098 118.058 69.9433 118.058 71.1879ZM114.436 71.1879C114.436 71.9436 115.036 72.5437 115.769 72.5437C116.503 72.5437 117.08 71.9436 117.08 71.1879C117.08 70.4322 116.503 69.8544 115.769 69.8544C115.036 69.8544 114.436 70.4322 114.436 71.1879ZM116.747 67.9652L115.969 68.632H115.214L115.858 67.6318L116.747 67.9652Z" fill="#667356"/>
+<path d="M120.814 69.032L122.903 71.8102V69.032H123.837V73.3437H122.948L120.859 70.5878V73.3437H119.925V69.032H120.814Z" fill="#667356"/>
+</svg></span>
+    <button class="menu-btn" id="menuClose" aria-label="Cerrar menú" style="display:flex;background:var(--snow);color:var(--carbon)"><span style="box-shadow:none;transform:rotate(45deg)"></span></button>
+  </div>
+  <nav aria-label="Menú móvil">
+    <a href="#tramites">Trámites</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn btn--amber" data-wa="Hola, quiero información sobre un avalúo." href="#">Escríbenos por WhatsApp <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+<main>
+<!-- ============ (00) HERO ============
+     Frase partida tipo PAC ■ NYC: las imágenes se abren entre las palabras, cambian de tamaño
+     y empujan el texto; luego se cierran en el isotipo. La secuencia está en HERO_STATES (JS). -->
+<section class="hero" id="inicio">
+  <div class="hero-sticky">
+    <div class="phrase" aria-label="Arquitectura y Valuación">
+      <span class="word" style="--dir:-1">ARQUITECTURA</span>
+      <span class="tiles" aria-hidden="true">
+        <span class="tile" data-t="1"><span class="frame frame--iso on"><svg aria-hidden="true" focusable="false" viewBox="0 0 560 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M559.999 63.3135L526.526 75.4445L459.78 51.9316L391.92 75.1787L238.049 128.222L307.064 152.895L274.586 164.639L204.099 139.749L164.935 153.499L234.586 178.583L201.91 190.303L200.994 189.965L83.3027 148.352L0.0390625 119.039L58.6261 3.26234L200.318 1.69158L255.203 1.23244L379.701 0L411.024 10.9953L559.959 63.3377L559.999 63.3135ZM205.969 117.033L427.621 40.9363L360.636 17.3266L352.636 17.52L100.935 19.9607L52.457 113.988L132.736 142.141L172.099 128.343L105.95 104.975L198.168 73.0763L229.691 84.4824L171.104 104.685L206.009 117.033H205.969Z" fill="#FFC900"/>
+<path d="M525.81 76.3146L525.85 95.4536L525.372 117.323L525.174 145.186L490.268 132.668L490.507 89.5331L460.139 78.707L460.417 53.3574L525.81 76.3146Z" fill="#3C532F"/>
+<path d="M488.239 89.9682L397.134 121.842L367.363 111.161L457.712 79.0938L488.239 89.9682Z" fill="#FFC900"/>
+<path d="M424.438 40.8878L361.393 62.5158L361.035 38.0846L361.314 18.7764L424.438 40.8878Z" fill="#3C532F"/>
+<path d="M396.219 122.64L396.099 190.883L366.209 180.395V112.055L396.219 122.64Z" fill="#3C532F"/>
+<path d="M356.896 41.8065L267.264 72.1583L236.617 60.8247L324.936 30.4487L356.896 41.8065Z" fill="#FFC900"/>
+<path d="M273.79 165.436L273.75 224.328L273.193 234.501L237.054 221.621L237.213 178.244L205.173 166.669L205.094 141.223L273.79 165.436Z" fill="#3C532F"/>
+<path d="M266.548 72.9799L266.588 94.9946L236.459 105.434L235.782 82.7185L235.742 61.7671L266.548 72.9799Z" fill="#3C532F"/>
+<path d="M201.194 191.076L201.035 241.196L200.557 260.455L0.597021 189.675L0.0795886 175.151L0 120.103L201.194 191.076Z" fill="#3C532F"/>
+<path d="M168.954 128.391L132.536 141.054L104.795 131.194L104.835 105.869L168.954 128.391Z" fill="#3C532F"/>
+<path d="M321.871 183.778C324.657 183.077 326.17 181.482 327.284 179.743C327.603 179.235 327.682 178.631 328.916 178.631C330.588 178.631 327.961 177.809 328.558 176.819C327.881 176.239 329.593 174.764 328.279 174.233C327.444 173.919 326.966 174.354 326.767 174.668C326.647 174.909 327.364 175.634 327.244 175.924C326.05 179.018 322.468 181.12 317.533 181.772C316.22 181.942 315.344 182.183 314.23 182.715C314.23 181.652 315.304 181.482 316.697 181.337C319.244 181.072 320.359 179.743 322.309 178.993C323.901 178.389 325.891 177.713 325.812 176.384C323.463 175.296 323.901 175.514 321.792 175.489L322.07 177.326C318.568 178.752 313.155 178.679 310.568 180.153C308.896 181.12 306.628 181.192 303.921 180.83L301.095 184.769C299.981 186.316 298.707 187.669 296.478 188.611C294.249 189.554 293.652 191.197 294.21 193.203L291.941 192.695C291.424 193.928 288.876 193.928 287.921 194.822C286.926 195.764 290.23 198.253 292.1 198.543C295.205 199.027 297.274 197.407 300.777 198.229C298.986 195.547 304.797 196.852 306.15 192.502C306.747 190.617 308.578 189.94 311.364 189.505C313.712 189.143 315.463 188.104 318.05 187.935L317.215 185.349C318.369 184.431 320.239 184.141 321.832 183.73L321.871 183.778Z" fill="#B4B3B3"/>
+<path d="M247.004 277.202C247.959 276.694 248.357 276.018 247.561 274.665C247.442 274.471 244.815 275.124 244.536 275.196C244.178 275.293 243.78 275.51 243.342 275.535C242.904 275.559 242.427 275.341 242.029 275.269C241.472 275.172 240.835 275.172 240.357 275.365C239.999 275.535 239.8 275.8 239.681 276.042C239.442 276.477 239.641 277.468 239.203 277.685C239.044 277.782 238.526 277.806 238.287 277.83L225.631 279.981L216.397 280.078L212.178 282.542C211.223 283.098 212.775 283.654 210.586 284.113L208.954 283.582C206.964 283.582 205.531 283.702 205.253 283.872C204.178 284.548 202.387 285.152 200.477 285.805L203.979 286.143C201.432 286.699 201.113 287.231 203.661 287.617C203.78 287.617 203.78 287.666 203.78 287.69C204.815 287.762 207.243 287.859 209.034 287.738C214.407 287.376 216.636 286.796 215.8 286.24C218.228 286.167 222.088 286.191 223.203 285.95C227.183 285.152 230.805 284.331 235.263 283.533C237.133 283.195 237.372 282.881 237.372 282.494C237.372 282.18 239.561 281.914 240.556 281.624L237.173 281.02C239.004 281.334 241.551 279.304 242.785 278.7C244.297 277.975 245.969 277.661 246.964 277.129L247.004 277.202Z" fill="#B4B3B3"/>
+<path d="M491.382 177.398C486.048 178.993 483.143 181.845 477.571 183.319C475.581 182.957 473.551 182.739 472.038 183.319C468.377 184.672 465.312 186.05 463.64 187.983C462.645 189.143 459.899 190.061 460.098 191.366C460.218 192.067 462.964 192.719 464.755 193.323C463.242 193.976 460.695 194.459 460.377 195.353C460.098 196.102 462.924 196.682 464.715 196.803C468.058 197.021 471.76 195.498 470.765 194.459C476.655 194 477.929 194.991 482.944 193.323C486.645 192.115 490.028 190.907 492.297 189.264C494.009 188.007 494.725 186.726 491.979 186.509C493.093 185.711 494.486 185.011 496.317 184.455C501.73 182.811 504.078 180.226 504.795 180.008C505.909 179.646 506.665 178.027 505.033 177.568C503.043 176.988 502.327 178.438 501.611 178.945C497.75 181.748 491.262 182.425 486.884 184.841C486.566 184.261 486.964 183.754 487.8 183.416C490.188 182.377 491.82 181.265 493.81 180.081C494.287 179.791 496.317 179.742 496.158 179.09M485.173 189.916L490.148 187.282C490.944 187.91 487.601 189.481 485.173 189.916Z" fill="#B4B3B3"/>
+<path d="M330.507 167.998C331.502 170.463 330.547 172.976 329.233 175.369C328.835 176.045 328.159 176.674 328.955 177.495C330.029 178.583 327.96 179.404 327.124 180.734C325.969 180.854 324.656 181.652 323.104 181.289C322.149 181.048 322.348 180.323 322.626 179.912C322.825 179.598 324.218 179.356 324.497 179.018C327.442 175.272 327.641 170.971 325.173 167.128C324.497 166.089 324.218 165.292 324.099 164.084C322.785 165.099 323.343 165.969 324.099 166.983C325.492 168.868 324.576 170.874 325.014 172.856C325.333 174.475 325.85 176.384 324.178 177.616C321.273 177.133 318.925 179.09 317.492 177.737L322.825 174.281C322.228 170.632 318.527 167.225 318.606 164.132C318.646 162.126 317.253 160.604 314.984 159.178L317.89 153.572C319.044 151.373 319.84 149.246 319.522 146.926C319.203 144.606 320.795 142.625 323.621 141.078L321.472 140.087C322.626 138.589 320.915 136.922 321.392 135.448C321.87 133.901 327.164 133.659 328.756 134.578C331.422 136.124 330.825 139.024 334.208 140.474C329.711 141.876 335.243 144.389 330.825 149.439C328.915 151.638 329.313 153.475 330.626 155.674C331.78 157.559 331.661 159.685 333.213 161.498L329.472 163.431C329.114 165.074 330.029 166.548 330.586 167.95L330.507 167.998Z" fill="#3C532F"/>
+<path d="M248.12 275.848C248.638 277.443 246.21 278.7 246.727 280.319C245.971 280.681 244.299 282.107 243.503 281.165C242.07 279.521 244.14 277.564 244.538 275.727C243.066 276.452 239.961 276.912 239.324 275.945L243.463 272.344L239.842 261.832L234.588 259.174L236.817 250.45C237.374 248.275 239.603 246.439 239.165 244.312L236.976 246.076C235.702 245.811 235.105 245.086 235.265 244.361C235.981 241.509 236.061 238.827 236.22 235.879L239.364 234.67C238.926 231.77 239.961 229.136 242.946 227.155C243.066 227.082 243.185 226.841 243.265 226.72C244.299 226.382 246.648 225.874 247.842 226.599C251.583 228.871 251.623 232.326 248.996 235.202C250.906 235.854 254.608 236.193 254.847 237.546C255.722 242.307 256.2 246.971 257.513 251.634C258.071 253.592 257.155 254.945 255.762 256.468C254.687 257.652 255.722 259.392 255.682 260.721L250.866 261.711C251.105 267.028 246.886 271.74 248.2 275.824L248.12 275.848Z" fill="#3C532F"/>
+<path d="M508.098 170.801C510.088 176.359 507.7 181.265 507.939 182.038C508.337 183.246 506.227 185.735 504.038 185.204C501.491 184.6 503.202 182.376 503.441 181.313C504.794 175.368 500.576 170.704 500.854 165.098C499.74 165.726 499.302 166.621 499.382 167.515C499.66 170.173 499.262 172.517 498.984 175.175C498.904 175.828 500.377 177.084 499.302 177.785C496.954 179.332 490.705 181.651 489.63 180.612C489.352 180.322 489.232 179.742 489.79 179.38L493.372 176.987C491.819 172.179 493.73 167.104 491.859 162.512C490.028 162.053 488.476 161.425 488.197 160.023C487.561 156.689 487.362 153.571 488.715 150.285C489.551 148.279 488.954 145.935 490.745 144.122C491.74 143.108 494.526 143.108 496.635 142.793C496.476 141.198 495.322 139.579 496.317 138.033C497.193 136.728 500.178 136.68 501.77 137.09C504.834 137.912 505.471 141.827 502.964 143.204C507.143 146.297 509.929 145.186 511.6 150.188C512.834 153.958 513.869 157.583 512.954 161.425C512.277 164.301 510.645 166.621 507.78 165.436C507.421 167.2 507.421 168.965 508.098 170.825V170.801ZM507.66 156.664L507.541 163.189C509.332 162.682 509.093 158.525 507.66 156.664Z" fill="#3C532F"/>
+<path d="M308.617 166.403H277.254V226.213H308.617V166.403Z" fill="white"/>
+</svg></span></span>
+        <span class="tile" data-t="2"><span class="frame frame--dark on"><img src="assets/hero/muro.jpg" alt=""></span></span>
+        <span class="tile tile--center" id="bigTile">
+          <span class="frame frame--final on" data-f="final"><svg viewBox="0 0 65 63" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M29.8481 31.6711H20.5582H16.0021H14.3574V62.6311H20.5582V37.872H29.8481V31.6711Z" fill="#FFFCFC"/><path d="M51.6507 56.4302H36.0044V62.6311H51.6507V56.4302Z" fill="#FFFCFC"/><path d="M51.6507 31.6711H36.0044V37.872H51.6507V31.6711Z" fill="#FFFCFC"/><path d="M32.4258 0L0.577637 28.2484V62.6311H6.77836V50.2071H58.0733V62.6311H64.274V29.093L32.4258 0ZM58.0733 44.0284H6.77836V31.6489L32.3592 8.42341L58.0733 31.7823V44.0284Z" fill="#FFFCFC"/></svg></span>
+          <span class="frame frame--isotipo" data-f="isotipo"><svg viewBox="0 0 65 63" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M29.8481 31.6711H20.5582H16.0021H14.3574V62.6311H20.5582V37.872H29.8481V31.6711Z" fill="#1A1B17"/><path d="M51.6507 56.4302H36.0044V62.6311H51.6507V56.4302Z" fill="#1A1B17"/><path d="M51.6507 31.6711H36.0044V37.872H51.6507V31.6711Z" fill="#1A1B17"/><path d="M32.4258 0L0.577637 28.2484V62.6311H6.77836V50.2071H58.0733V62.6311H64.274V29.093L32.4258 0ZM58.0733 44.0284H6.77836V31.6489L32.3592 8.42341L58.0733 31.7823V44.0284Z" fill="#1A1B17"/></svg></span>
+          <span class="frame frame--iso" data-f="iso"><svg aria-hidden="true" focusable="false" viewBox="0 0 560 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M559.999 63.3135L526.526 75.4445L459.78 51.9316L391.92 75.1787L238.049 128.222L307.064 152.895L274.586 164.639L204.099 139.749L164.935 153.499L234.586 178.583L201.91 190.303L200.994 189.965L83.3027 148.352L0.0390625 119.039L58.6261 3.26234L200.318 1.69158L255.203 1.23244L379.701 0L411.024 10.9953L559.959 63.3377L559.999 63.3135ZM205.969 117.033L427.621 40.9363L360.636 17.3266L352.636 17.52L100.935 19.9607L52.457 113.988L132.736 142.141L172.099 128.343L105.95 104.975L198.168 73.0763L229.691 84.4824L171.104 104.685L206.009 117.033H205.969Z" fill="#FFC900"/>
+<path d="M525.81 76.3146L525.85 95.4536L525.372 117.323L525.174 145.186L490.268 132.668L490.507 89.5331L460.139 78.707L460.417 53.3574L525.81 76.3146Z" fill="#3C532F"/>
+<path d="M488.239 89.9682L397.134 121.842L367.363 111.161L457.712 79.0938L488.239 89.9682Z" fill="#FFC900"/>
+<path d="M424.438 40.8878L361.393 62.5158L361.035 38.0846L361.314 18.7764L424.438 40.8878Z" fill="#3C532F"/>
+<path d="M396.219 122.64L396.099 190.883L366.209 180.395V112.055L396.219 122.64Z" fill="#3C532F"/>
+<path d="M356.896 41.8065L267.264 72.1583L236.617 60.8247L324.936 30.4487L356.896 41.8065Z" fill="#FFC900"/>
+<path d="M273.79 165.436L273.75 224.328L273.193 234.501L237.054 221.621L237.213 178.244L205.173 166.669L205.094 141.223L273.79 165.436Z" fill="#3C532F"/>
+<path d="M266.548 72.9799L266.588 94.9946L236.459 105.434L235.782 82.7185L235.742 61.7671L266.548 72.9799Z" fill="#3C532F"/>
+<path d="M201.194 191.076L201.035 241.196L200.557 260.455L0.597021 189.675L0.0795886 175.151L0 120.103L201.194 191.076Z" fill="#3C532F"/>
+<path d="M168.954 128.391L132.536 141.054L104.795 131.194L104.835 105.869L168.954 128.391Z" fill="#3C532F"/>
+<path d="M321.871 183.778C324.657 183.077 326.17 181.482 327.284 179.743C327.603 179.235 327.682 178.631 328.916 178.631C330.588 178.631 327.961 177.809 328.558 176.819C327.881 176.239 329.593 174.764 328.279 174.233C327.444 173.919 326.966 174.354 326.767 174.668C326.647 174.909 327.364 175.634 327.244 175.924C326.05 179.018 322.468 181.12 317.533 181.772C316.22 181.942 315.344 182.183 314.23 182.715C314.23 181.652 315.304 181.482 316.697 181.337C319.244 181.072 320.359 179.743 322.309 178.993C323.901 178.389 325.891 177.713 325.812 176.384C323.463 175.296 323.901 175.514 321.792 175.489L322.07 177.326C318.568 178.752 313.155 178.679 310.568 180.153C308.896 181.12 306.628 181.192 303.921 180.83L301.095 184.769C299.981 186.316 298.707 187.669 296.478 188.611C294.249 189.554 293.652 191.197 294.21 193.203L291.941 192.695C291.424 193.928 288.876 193.928 287.921 194.822C286.926 195.764 290.23 198.253 292.1 198.543C295.205 199.027 297.274 197.407 300.777 198.229C298.986 195.547 304.797 196.852 306.15 192.502C306.747 190.617 308.578 189.94 311.364 189.505C313.712 189.143 315.463 188.104 318.05 187.935L317.215 185.349C318.369 184.431 320.239 184.141 321.832 183.73L321.871 183.778Z" fill="#B4B3B3"/>
+<path d="M247.004 277.202C247.959 276.694 248.357 276.018 247.561 274.665C247.442 274.471 244.815 275.124 244.536 275.196C244.178 275.293 243.78 275.51 243.342 275.535C242.904 275.559 242.427 275.341 242.029 275.269C241.472 275.172 240.835 275.172 240.357 275.365C239.999 275.535 239.8 275.8 239.681 276.042C239.442 276.477 239.641 277.468 239.203 277.685C239.044 277.782 238.526 277.806 238.287 277.83L225.631 279.981L216.397 280.078L212.178 282.542C211.223 283.098 212.775 283.654 210.586 284.113L208.954 283.582C206.964 283.582 205.531 283.702 205.253 283.872C204.178 284.548 202.387 285.152 200.477 285.805L203.979 286.143C201.432 286.699 201.113 287.231 203.661 287.617C203.78 287.617 203.78 287.666 203.78 287.69C204.815 287.762 207.243 287.859 209.034 287.738C214.407 287.376 216.636 286.796 215.8 286.24C218.228 286.167 222.088 286.191 223.203 285.95C227.183 285.152 230.805 284.331 235.263 283.533C237.133 283.195 237.372 282.881 237.372 282.494C237.372 282.18 239.561 281.914 240.556 281.624L237.173 281.02C239.004 281.334 241.551 279.304 242.785 278.7C244.297 277.975 245.969 277.661 246.964 277.129L247.004 277.202Z" fill="#B4B3B3"/>
+<path d="M491.382 177.398C486.048 178.993 483.143 181.845 477.571 183.319C475.581 182.957 473.551 182.739 472.038 183.319C468.377 184.672 465.312 186.05 463.64 187.983C462.645 189.143 459.899 190.061 460.098 191.366C460.218 192.067 462.964 192.719 464.755 193.323C463.242 193.976 460.695 194.459 460.377 195.353C460.098 196.102 462.924 196.682 464.715 196.803C468.058 197.021 471.76 195.498 470.765 194.459C476.655 194 477.929 194.991 482.944 193.323C486.645 192.115 490.028 190.907 492.297 189.264C494.009 188.007 494.725 186.726 491.979 186.509C493.093 185.711 494.486 185.011 496.317 184.455C501.73 182.811 504.078 180.226 504.795 180.008C505.909 179.646 506.665 178.027 505.033 177.568C503.043 176.988 502.327 178.438 501.611 178.945C497.75 181.748 491.262 182.425 486.884 184.841C486.566 184.261 486.964 183.754 487.8 183.416C490.188 182.377 491.82 181.265 493.81 180.081C494.287 179.791 496.317 179.742 496.158 179.09M485.173 189.916L490.148 187.282C490.944 187.91 487.601 189.481 485.173 189.916Z" fill="#B4B3B3"/>
+<path d="M330.507 167.998C331.502 170.463 330.547 172.976 329.233 175.369C328.835 176.045 328.159 176.674 328.955 177.495C330.029 178.583 327.96 179.404 327.124 180.734C325.969 180.854 324.656 181.652 323.104 181.289C322.149 181.048 322.348 180.323 322.626 179.912C322.825 179.598 324.218 179.356 324.497 179.018C327.442 175.272 327.641 170.971 325.173 167.128C324.497 166.089 324.218 165.292 324.099 164.084C322.785 165.099 323.343 165.969 324.099 166.983C325.492 168.868 324.576 170.874 325.014 172.856C325.333 174.475 325.85 176.384 324.178 177.616C321.273 177.133 318.925 179.09 317.492 177.737L322.825 174.281C322.228 170.632 318.527 167.225 318.606 164.132C318.646 162.126 317.253 160.604 314.984 159.178L317.89 153.572C319.044 151.373 319.84 149.246 319.522 146.926C319.203 144.606 320.795 142.625 323.621 141.078L321.472 140.087C322.626 138.589 320.915 136.922 321.392 135.448C321.87 133.901 327.164 133.659 328.756 134.578C331.422 136.124 330.825 139.024 334.208 140.474C329.711 141.876 335.243 144.389 330.825 149.439C328.915 151.638 329.313 153.475 330.626 155.674C331.78 157.559 331.661 159.685 333.213 161.498L329.472 163.431C329.114 165.074 330.029 166.548 330.586 167.95L330.507 167.998Z" fill="#3C532F"/>
+<path d="M248.12 275.848C248.638 277.443 246.21 278.7 246.727 280.319C245.971 280.681 244.299 282.107 243.503 281.165C242.07 279.521 244.14 277.564 244.538 275.727C243.066 276.452 239.961 276.912 239.324 275.945L243.463 272.344L239.842 261.832L234.588 259.174L236.817 250.45C237.374 248.275 239.603 246.439 239.165 244.312L236.976 246.076C235.702 245.811 235.105 245.086 235.265 244.361C235.981 241.509 236.061 238.827 236.22 235.879L239.364 234.67C238.926 231.77 239.961 229.136 242.946 227.155C243.066 227.082 243.185 226.841 243.265 226.72C244.299 226.382 246.648 225.874 247.842 226.599C251.583 228.871 251.623 232.326 248.996 235.202C250.906 235.854 254.608 236.193 254.847 237.546C255.722 242.307 256.2 246.971 257.513 251.634C258.071 253.592 257.155 254.945 255.762 256.468C254.687 257.652 255.722 259.392 255.682 260.721L250.866 261.711C251.105 267.028 246.886 271.74 248.2 275.824L248.12 275.848Z" fill="#3C532F"/>
+<path d="M508.098 170.801C510.088 176.359 507.7 181.265 507.939 182.038C508.337 183.246 506.227 185.735 504.038 185.204C501.491 184.6 503.202 182.376 503.441 181.313C504.794 175.368 500.576 170.704 500.854 165.098C499.74 165.726 499.302 166.621 499.382 167.515C499.66 170.173 499.262 172.517 498.984 175.175C498.904 175.828 500.377 177.084 499.302 177.785C496.954 179.332 490.705 181.651 489.63 180.612C489.352 180.322 489.232 179.742 489.79 179.38L493.372 176.987C491.819 172.179 493.73 167.104 491.859 162.512C490.028 162.053 488.476 161.425 488.197 160.023C487.561 156.689 487.362 153.571 488.715 150.285C489.551 148.279 488.954 145.935 490.745 144.122C491.74 143.108 494.526 143.108 496.635 142.793C496.476 141.198 495.322 139.579 496.317 138.033C497.193 136.728 500.178 136.68 501.77 137.09C504.834 137.912 505.471 141.827 502.964 143.204C507.143 146.297 509.929 145.186 511.6 150.188C512.834 153.958 513.869 157.583 512.954 161.425C512.277 164.301 510.645 166.621 507.78 165.436C507.421 167.2 507.421 168.965 508.098 170.825V170.801ZM507.66 156.664L507.541 163.189C509.332 162.682 509.093 158.525 507.66 156.664Z" fill="#3C532F"/>
+<path d="M308.617 166.403H277.254V226.213H308.617V166.403Z" fill="white"/>
+</svg></span>
+          <span class="frame frame--plano" data-f="plano"><svg viewBox="0 0 65 63" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M29.8481 31.6711H20.5582H16.0021H14.3574V62.6311H20.5582V37.872H29.8481V31.6711Z" fill="#FFFCFC"/><path d="M51.6507 56.4302H36.0044V62.6311H51.6507V56.4302Z" fill="#FFFCFC"/><path d="M51.6507 31.6711H36.0044V37.872H51.6507V31.6711Z" fill="#FFFCFC"/><path d="M32.4258 0L0.577637 28.2484V62.6311H6.77836V50.2071H58.0733V62.6311H64.274V29.093L32.4258 0ZM58.0733 44.0284H6.77836V31.6489L32.3592 8.42341L58.0733 31.7823V44.0284Z" fill="#FFFCFC"/></svg></span>
+        </span>
+        <span class="tile" data-t="4"><span class="frame frame--isotipo on"><svg viewBox="0 0 65 63" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M29.8481 31.6711H20.5582H16.0021H14.3574V62.6311H20.5582V37.872H29.8481V31.6711Z" fill="#1A1B17"/><path d="M51.6507 56.4302H36.0044V62.6311H51.6507V56.4302Z" fill="#1A1B17"/><path d="M51.6507 31.6711H36.0044V37.872H51.6507V31.6711Z" fill="#1A1B17"/><path d="M32.4258 0L0.577637 28.2484V62.6311H6.77836V50.2071H58.0733V62.6311H64.274V29.093L32.4258 0ZM58.0733 44.0284H6.77836V31.6489L32.3592 8.42341L58.0733 31.7823V44.0284Z" fill="#1A1B17"/></svg></span></span>
+        <span class="tile" data-t="5"><span class="frame frame--dark on"><img src="assets/hero/estructura.jpg" alt=""></span></span>
+      </span>
+      <span class="word" style="--dir:1">VALUACIÓN</span>
+    </div>
+    <div class="hero-foot">
+      <div>
+        <h1>Valuamos tu espacio.</h1>
+        <p>Avalúos, arquitectura y trámites inmobiliarios en Cuernavaca. Te explicamos cada paso.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn--amber" data-wa="Hola, quiero información sobre un avalúo." href="#">Cotiza por WhatsApp <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--line" href="#tramites">Conoce los trámites</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESENTACIÓN ============ -->
+<section class="section intro">
+  <div class="wrap">
+    <p class="label reveal">Sobre AFE</p>
+    <p class="intro-text reveal">Somos un despacho de arquitectura y valuación en Cuernavaca. Te decimos cuánto vale tu inmueble y te ayudamos con sus trámites.</p>
+    <button class="toggle reveal" aria-expanded="false" aria-controls="introMore">Conoce más <span class="plus"></span></button>
+    <div class="more" id="introMore"><div><div class="more-inner">
+      <div class="prose" style="max-width:62ch">
+        <p>AFE Arquitectura y Valuación lo dirige la M.V.I. Arq. Efigenia Altamirano Figueroa, Maestra en Valuación Inmobiliaria. Valuamos casas, departamentos, terrenos y locales para compraventas, créditos, herencias y juicios.</p>
+        <p>Además diseñamos, remodelamos, construimos y gestionamos los trámites de tu inmueble.</p>
+      </div>
+      <div class="stats" style="margin-top:48px">
+        <div class="stat"><b>+20</b><span>Años de experiencia</span></div>
+        <div class="stat"><b>+500</b><span>Avalúos realizados</span></div>
+        <div class="stat"><b>M.V.I.</b><span>Maestría en Valuación Inmobiliaria</span></div>
+      </div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ============ (01) QUÉ ES UN AVALÚO ============ -->
+<section class="section" id="que-es">
+  <div class="wrap">
+    <p class="label reveal">(01) Qué es un avalúo</p>
+    <div class="two">
+      <h2 class="h2 split">Un avalúo dice cuánto vale tu inmueble, hoy.</h2>
+      <div class="reveal">
+        <p style="font-size:clamp(20px,2vw,23px)">Lo hace un perito valuador después de visitar tu casa, terreno o local.</p>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><b>6 meses</b><p>Vigencia para trámites, si el inmueble no cambia</p></div>
+      <div class="fact"><b>1 visita</b><p>El perito mide, fotografía y revisa el inmueble</p></div>
+    </div>
+    <button class="toggle reveal" aria-expanded="false" aria-controls="queMore">Ver más <span class="plus"></span></button>
+    <div class="more" id="queMore"><div><div class="more-inner prose">
+      <p>Un avalúo es un dictamen técnico en el que un perito valuador calcula cuánto vale un inmueble en una fecha determinada. Para hacerlo lo visita, lo mide, revisa sus materiales y su estado, y lo compara con otros parecidos de la zona.</p>
+      <p>No es lo mismo que el precio de venta: el precio lo acuerdan comprador y vendedor. El avalúo es la referencia técnica que usan bancos, notarías, el municipio y los juzgados.</p>
+      <p>Para fines administrativos, un avalúo tiene una vigencia de 6 meses, siempre que el inmueble no cambie.</p>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ============ (02) GUÍA DE TRÁMITES ============ -->
+<section class="section guide" id="tramites">
+  <div class="wrap">
+    <p class="label reveal">(02) Guía de trámites</p>
+    <h2 class="h2 split">¿Qué necesitas hacer?</h2>
+    <p class="lead reveal">Elige tu caso y te decimos qué avalúo es, quién lo pide y qué llevar.</p>
+
+    <div class="choices reveal" role="tablist" aria-label="Elige tu situación" id="choices"></div>
+
+    <div class="answer reveal" role="tabpanel" id="answer" aria-live="polite">
+      <div class="answer-body" id="answerBody"></div>
+      <div class="answer-iso" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 560 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M559.999 63.3135L526.526 75.4445L459.78 51.9316L391.92 75.1787L238.049 128.222L307.064 152.895L274.586 164.639L204.099 139.749L164.935 153.499L234.586 178.583L201.91 190.303L200.994 189.965L83.3027 148.352L0.0390625 119.039L58.6261 3.26234L200.318 1.69158L255.203 1.23244L379.701 0L411.024 10.9953L559.959 63.3377L559.999 63.3135ZM205.969 117.033L427.621 40.9363L360.636 17.3266L352.636 17.52L100.935 19.9607L52.457 113.988L132.736 142.141L172.099 128.343L105.95 104.975L198.168 73.0763L229.691 84.4824L171.104 104.685L206.009 117.033H205.969Z" fill="#FFC900"/>
+<path d="M525.81 76.3146L525.85 95.4536L525.372 117.323L525.174 145.186L490.268 132.668L490.507 89.5331L460.139 78.707L460.417 53.3574L525.81 76.3146Z" fill="#3C532F"/>
+<path d="M488.239 89.9682L397.134 121.842L367.363 111.161L457.712 79.0938L488.239 89.9682Z" fill="#FFC900"/>
+<path d="M424.438 40.8878L361.393 62.5158L361.035 38.0846L361.314 18.7764L424.438 40.8878Z" fill="#3C532F"/>
+<path d="M396.219 122.64L396.099 190.883L366.209 180.395V112.055L396.219 122.64Z" fill="#3C532F"/>
+<path d="M356.896 41.8065L267.264 72.1583L236.617 60.8247L324.936 30.4487L356.896 41.8065Z" fill="#FFC900"/>
+<path d="M273.79 165.436L273.75 224.328L273.193 234.501L237.054 221.621L237.213 178.244L205.173 166.669L205.094 141.223L273.79 165.436Z" fill="#3C532F"/>
+<path d="M266.548 72.9799L266.588 94.9946L236.459 105.434L235.782 82.7185L235.742 61.7671L266.548 72.9799Z" fill="#3C532F"/>
+<path d="M201.194 191.076L201.035 241.196L200.557 260.455L0.597021 189.675L0.0795886 175.151L0 120.103L201.194 191.076Z" fill="#3C532F"/>
+<path d="M168.954 128.391L132.536 141.054L104.795 131.194L104.835 105.869L168.954 128.391Z" fill="#3C532F"/>
+<path d="M321.871 183.778C324.657 183.077 326.17 181.482 327.284 179.743C327.603 179.235 327.682 178.631 328.916 178.631C330.588 178.631 327.961 177.809 328.558 176.819C327.881 176.239 329.593 174.764 328.279 174.233C327.444 173.919 326.966 174.354 326.767 174.668C326.647 174.909 327.364 175.634 327.244 175.924C326.05 179.018 322.468 181.12 317.533 181.772C316.22 181.942 315.344 182.183 314.23 182.715C314.23 181.652 315.304 181.482 316.697 181.337C319.244 181.072 320.359 179.743 322.309 178.993C323.901 178.389 325.891 177.713 325.812 176.384C323.463 175.296 323.901 175.514 321.792 175.489L322.07 177.326C318.568 178.752 313.155 178.679 310.568 180.153C308.896 181.12 306.628 181.192 303.921 180.83L301.095 184.769C299.981 186.316 298.707 187.669 296.478 188.611C294.249 189.554 293.652 191.197 294.21 193.203L291.941 192.695C291.424 193.928 288.876 193.928 287.921 194.822C286.926 195.764 290.23 198.253 292.1 198.543C295.205 199.027 297.274 197.407 300.777 198.229C298.986 195.547 304.797 196.852 306.15 192.502C306.747 190.617 308.578 189.94 311.364 189.505C313.712 189.143 315.463 188.104 318.05 187.935L317.215 185.349C318.369 184.431 320.239 184.141 321.832 183.73L321.871 183.778Z" fill="#B4B3B3"/>
+<path d="M247.004 277.202C247.959 276.694 248.357 276.018 247.561 274.665C247.442 274.471 244.815 275.124 244.536 275.196C244.178 275.293 243.78 275.51 243.342 275.535C242.904 275.559 242.427 275.341 242.029 275.269C241.472 275.172 240.835 275.172 240.357 275.365C239.999 275.535 239.8 275.8 239.681 276.042C239.442 276.477 239.641 277.468 239.203 277.685C239.044 277.782 238.526 277.806 238.287 277.83L225.631 279.981L216.397 280.078L212.178 282.542C211.223 283.098 212.775 283.654 210.586 284.113L208.954 283.582C206.964 283.582 205.531 283.702 205.253 283.872C204.178 284.548 202.387 285.152 200.477 285.805L203.979 286.143C201.432 286.699 201.113 287.231 203.661 287.617C203.78 287.617 203.78 287.666 203.78 287.69C204.815 287.762 207.243 287.859 209.034 287.738C214.407 287.376 216.636 286.796 215.8 286.24C218.228 286.167 222.088 286.191 223.203 285.95C227.183 285.152 230.805 284.331 235.263 283.533C237.133 283.195 237.372 282.881 237.372 282.494C237.372 282.18 239.561 281.914 240.556 281.624L237.173 281.02C239.004 281.334 241.551 279.304 242.785 278.7C244.297 277.975 245.969 277.661 246.964 277.129L247.004 277.202Z" fill="#B4B3B3"/>
+<path d="M491.382 177.398C486.048 178.993 483.143 181.845 477.571 183.319C475.581 182.957 473.551 182.739 472.038 183.319C468.377 184.672 465.312 186.05 463.64 187.983C462.645 189.143 459.899 190.061 460.098 191.366C460.218 192.067 462.964 192.719 464.755 193.323C463.242 193.976 460.695 194.459 460.377 195.353C460.098 196.102 462.924 196.682 464.715 196.803C468.058 197.021 471.76 195.498 470.765 194.459C476.655 194 477.929 194.991 482.944 193.323C486.645 192.115 490.028 190.907 492.297 189.264C494.009 188.007 494.725 186.726 491.979 186.509C493.093 185.711 494.486 185.011 496.317 184.455C501.73 182.811 504.078 180.226 504.795 180.008C505.909 179.646 506.665 178.027 505.033 177.568C503.043 176.988 502.327 178.438 501.611 178.945C497.75 181.748 491.262 182.425 486.884 184.841C486.566 184.261 486.964 183.754 487.8 183.416C490.188 182.377 491.82 181.265 493.81 180.081C494.287 179.791 496.317 179.742 496.158 179.09M485.173 189.916L490.148 187.282C490.944 187.91 487.601 189.481 485.173 189.916Z" fill="#B4B3B3"/>
+<path d="M330.507 167.998C331.502 170.463 330.547 172.976 329.233 175.369C328.835 176.045 328.159 176.674 328.955 177.495C330.029 178.583 327.96 179.404 327.124 180.734C325.969 180.854 324.656 181.652 323.104 181.289C322.149 181.048 322.348 180.323 322.626 179.912C322.825 179.598 324.218 179.356 324.497 179.018C327.442 175.272 327.641 170.971 325.173 167.128C324.497 166.089 324.218 165.292 324.099 164.084C322.785 165.099 323.343 165.969 324.099 166.983C325.492 168.868 324.576 170.874 325.014 172.856C325.333 174.475 325.85 176.384 324.178 177.616C321.273 177.133 318.925 179.09 317.492 177.737L322.825 174.281C322.228 170.632 318.527 167.225 318.606 164.132C318.646 162.126 317.253 160.604 314.984 159.178L317.89 153.572C319.044 151.373 319.84 149.246 319.522 146.926C319.203 144.606 320.795 142.625 323.621 141.078L321.472 140.087C322.626 138.589 320.915 136.922 321.392 135.448C321.87 133.901 327.164 133.659 328.756 134.578C331.422 136.124 330.825 139.024 334.208 140.474C329.711 141.876 335.243 144.389 330.825 149.439C328.915 151.638 329.313 153.475 330.626 155.674C331.78 157.559 331.661 159.685 333.213 161.498L329.472 163.431C329.114 165.074 330.029 166.548 330.586 167.95L330.507 167.998Z" fill="#3C532F"/>
+<path d="M248.12 275.848C248.638 277.443 246.21 278.7 246.727 280.319C245.971 280.681 244.299 282.107 243.503 281.165C242.07 279.521 244.14 277.564 244.538 275.727C243.066 276.452 239.961 276.912 239.324 275.945L243.463 272.344L239.842 261.832L234.588 259.174L236.817 250.45C237.374 248.275 239.603 246.439 239.165 244.312L236.976 246.076C235.702 245.811 235.105 245.086 235.265 244.361C235.981 241.509 236.061 238.827 236.22 235.879L239.364 234.67C238.926 231.77 239.961 229.136 242.946 227.155C243.066 227.082 243.185 226.841 243.265 226.72C244.299 226.382 246.648 225.874 247.842 226.599C251.583 228.871 251.623 232.326 248.996 235.202C250.906 235.854 254.608 236.193 254.847 237.546C255.722 242.307 256.2 246.971 257.513 251.634C258.071 253.592 257.155 254.945 255.762 256.468C254.687 257.652 255.722 259.392 255.682 260.721L250.866 261.711C251.105 267.028 246.886 271.74 248.2 275.824L248.12 275.848Z" fill="#3C532F"/>
+<path d="M508.098 170.801C510.088 176.359 507.7 181.265 507.939 182.038C508.337 183.246 506.227 185.735 504.038 185.204C501.491 184.6 503.202 182.376 503.441 181.313C504.794 175.368 500.576 170.704 500.854 165.098C499.74 165.726 499.302 166.621 499.382 167.515C499.66 170.173 499.262 172.517 498.984 175.175C498.904 175.828 500.377 177.084 499.302 177.785C496.954 179.332 490.705 181.651 489.63 180.612C489.352 180.322 489.232 179.742 489.79 179.38L493.372 176.987C491.819 172.179 493.73 167.104 491.859 162.512C490.028 162.053 488.476 161.425 488.197 160.023C487.561 156.689 487.362 153.571 488.715 150.285C489.551 148.279 488.954 145.935 490.745 144.122C491.74 143.108 494.526 143.108 496.635 142.793C496.476 141.198 495.322 139.579 496.317 138.033C497.193 136.728 500.178 136.68 501.77 137.09C504.834 137.912 505.471 141.827 502.964 143.204C507.143 146.297 509.929 145.186 511.6 150.188C512.834 153.958 513.869 157.583 512.954 161.425C512.277 164.301 510.645 166.621 507.78 165.436C507.421 167.2 507.421 168.965 508.098 170.825V170.801ZM507.66 156.664L507.541 163.189C509.332 162.682 509.093 158.525 507.66 156.664Z" fill="#3C532F"/>
+<path d="M308.617 166.403H277.254V226.213H308.617V166.403Z" fill="white"/>
+</svg></div>
+    </div>
+
+    <div class="docs reveal">
+      <button class="docs-head" aria-expanded="false" aria-controls="docsMore">
+        <h3>¿Qué papeles necesito?</h3>
+        <span class="circle"><span class="plus"></span></span>
+      </button>
+      <div class="more" id="docsMore"><div><div class="more-inner">
+        <ol>
+          <li>Identificación oficial del propietario</li>
+          <li>Copia completa de la escritura</li>
+          <li>Última boleta del predial</li>
+          <li>Última boleta del agua</li>
+          <li>Planos arquitectónicos (si no los tienes, los hacemos con costo extra)</li>
+          <li>Constancia de alineamiento y número oficial</li>
+          <li>Régimen de condominio, si es departamento o casa en condominio</li>
+        </ol>
+        <p style="margin-top:28px;opacity:.75;max-width:52ch">No te preocupes si te falta algún papel. Escríbenos y te decimos qué necesitas para tu caso.</p>
+        <div class="btns" style="margin-top:24px"><a class="btn btn--amber" data-wa="Hola, quiero saber qué documentos necesito para mi avalúo." href="#">Preguntar por WhatsApp <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ (03) CÓMO FUNCIONA ============ -->
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <p class="label reveal">(03) Cómo funciona</p>
+    <h2 class="h2 split">De un mensaje a tu avalúo.</h2>
+    <div class="steps" id="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Escríbenos</h3><p>Cuéntanos por WhatsApp qué trámite necesitas y dónde está el inmueble. Te decimos qué avalúo te sirve y cuánto cuesta.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Envía tus papeles</h3><p>Mándanos fotos o PDF de la escritura, el predial y lo demás. Si te falta algo, te orientamos.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Visitamos el inmueble</h3><p>El perito lo mide, lo fotografía y revisa su estado. Agendamos contigo el día y la hora.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Recibe tu avalúo</h3><p>Te entregamos el dictamen firmado y te explicamos el resultado. <span class="pending">Tiempo de entrega a confirmar.</span></p></div>
+    </div>
+    <div class="btns reveal"><a class="btn btn--amber" data-wa="Hola, quiero empezar mi trámite de avalúo." href="#">Empezar por WhatsApp <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ============ (04) SERVICIOS ============ -->
+<section class="section services" id="servicios">
+  <div class="wrap">
+    <p class="label reveal">(04) Servicios</p>
+    <h2 class="h2 split">Además de valuar, diseñamos y resolvemos tus trámites.</h2>
+    <div class="svc-grid">
+      <div class="svc-list" id="svcList"></div>
+      <div class="svc-visual reveal" aria-hidden="true"><span id="svcIso"><svg aria-hidden="true" focusable="false" viewBox="0 0 560 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M559.999 63.3135L526.526 75.4445L459.78 51.9316L391.92 75.1787L238.049 128.222L307.064 152.895L274.586 164.639L204.099 139.749L164.935 153.499L234.586 178.583L201.91 190.303L200.994 189.965L83.3027 148.352L0.0390625 119.039L58.6261 3.26234L200.318 1.69158L255.203 1.23244L379.701 0L411.024 10.9953L559.959 63.3377L559.999 63.3135ZM205.969 117.033L427.621 40.9363L360.636 17.3266L352.636 17.52L100.935 19.9607L52.457 113.988L132.736 142.141L172.099 128.343L105.95 104.975L198.168 73.0763L229.691 84.4824L171.104 104.685L206.009 117.033H205.969Z" fill="#FFC900"/>
+<path d="M525.81 76.3146L525.85 95.4536L525.372 117.323L525.174 145.186L490.268 132.668L490.507 89.5331L460.139 78.707L460.417 53.3574L525.81 76.3146Z" fill="#3C532F"/>
+<path d="M488.239 89.9682L397.134 121.842L367.363 111.161L457.712 79.0938L488.239 89.9682Z" fill="#FFC900"/>
+<path d="M424.438 40.8878L361.393 62.5158L361.035 38.0846L361.314 18.7764L424.438 40.8878Z" fill="#3C532F"/>
+<path d="M396.219 122.64L396.099 190.883L366.209 180.395V112.055L396.219 122.64Z" fill="#3C532F"/>
+<path d="M356.896 41.8065L267.264 72.1583L236.617 60.8247L324.936 30.4487L356.896 41.8065Z" fill="#FFC900"/>
+<path d="M273.79 165.436L273.75 224.328L273.193 234.501L237.054 221.621L237.213 178.244L205.173 166.669L205.094 141.223L273.79 165.436Z" fill="#3C532F"/>
+<path d="M266.548 72.9799L266.588 94.9946L236.459 105.434L235.782 82.7185L235.742 61.7671L266.548 72.9799Z" fill="#3C532F"/>
+<path d="M201.194 191.076L201.035 241.196L200.557 260.455L0.597021 189.675L0.0795886 175.151L0 120.103L201.194 191.076Z" fill="#3C532F"/>
+<path d="M168.954 128.391L132.536 141.054L104.795 131.194L104.835 105.869L168.954 128.391Z" fill="#3C532F"/>
+<path d="M321.871 183.778C324.657 183.077 326.17 181.482 327.284 179.743C327.603 179.235 327.682 178.631 328.916 178.631C330.588 178.631 327.961 177.809 328.558 176.819C327.881 176.239 329.593 174.764 328.279 174.233C327.444 173.919 326.966 174.354 326.767 174.668C326.647 174.909 327.364 175.634 327.244 175.924C326.05 179.018 322.468 181.12 317.533 181.772C316.22 181.942 315.344 182.183 314.23 182.715C314.23 181.652 315.304 181.482 316.697 181.337C319.244 181.072 320.359 179.743 322.309 178.993C323.901 178.389 325.891 177.713 325.812 176.384C323.463 175.296 323.901 175.514 321.792 175.489L322.07 177.326C318.568 178.752 313.155 178.679 310.568 180.153C308.896 181.12 306.628 181.192 303.921 180.83L301.095 184.769C299.981 186.316 298.707 187.669 296.478 188.611C294.249 189.554 293.652 191.197 294.21 193.203L291.941 192.695C291.424 193.928 288.876 193.928 287.921 194.822C286.926 195.764 290.23 198.253 292.1 198.543C295.205 199.027 297.274 197.407 300.777 198.229C298.986 195.547 304.797 196.852 306.15 192.502C306.747 190.617 308.578 189.94 311.364 189.505C313.712 189.143 315.463 188.104 318.05 187.935L317.215 185.349C318.369 184.431 320.239 184.141 321.832 183.73L321.871 183.778Z" fill="#B4B3B3"/>
+<path d="M247.004 277.202C247.959 276.694 248.357 276.018 247.561 274.665C247.442 274.471 244.815 275.124 244.536 275.196C244.178 275.293 243.78 275.51 243.342 275.535C242.904 275.559 242.427 275.341 242.029 275.269C241.472 275.172 240.835 275.172 240.357 275.365C239.999 275.535 239.8 275.8 239.681 276.042C239.442 276.477 239.641 277.468 239.203 277.685C239.044 277.782 238.526 277.806 238.287 277.83L225.631 279.981L216.397 280.078L212.178 282.542C211.223 283.098 212.775 283.654 210.586 284.113L208.954 283.582C206.964 283.582 205.531 283.702 205.253 283.872C204.178 284.548 202.387 285.152 200.477 285.805L203.979 286.143C201.432 286.699 201.113 287.231 203.661 287.617C203.78 287.617 203.78 287.666 203.78 287.69C204.815 287.762 207.243 287.859 209.034 287.738C214.407 287.376 216.636 286.796 215.8 286.24C218.228 286.167 222.088 286.191 223.203 285.95C227.183 285.152 230.805 284.331 235.263 283.533C237.133 283.195 237.372 282.881 237.372 282.494C237.372 282.18 239.561 281.914 240.556 281.624L237.173 281.02C239.004 281.334 241.551 279.304 242.785 278.7C244.297 277.975 245.969 277.661 246.964 277.129L247.004 277.202Z" fill="#B4B3B3"/>
+<path d="M491.382 177.398C486.048 178.993 483.143 181.845 477.571 183.319C475.581 182.957 473.551 182.739 472.038 183.319C468.377 184.672 465.312 186.05 463.64 187.983C462.645 189.143 459.899 190.061 460.098 191.366C460.218 192.067 462.964 192.719 464.755 193.323C463.242 193.976 460.695 194.459 460.377 195.353C460.098 196.102 462.924 196.682 464.715 196.803C468.058 197.021 471.76 195.498 470.765 194.459C476.655 194 477.929 194.991 482.944 193.323C486.645 192.115 490.028 190.907 492.297 189.264C494.009 188.007 494.725 186.726 491.979 186.509C493.093 185.711 494.486 185.011 496.317 184.455C501.73 182.811 504.078 180.226 504.795 180.008C505.909 179.646 506.665 178.027 505.033 177.568C503.043 176.988 502.327 178.438 501.611 178.945C497.75 181.748 491.262 182.425 486.884 184.841C486.566 184.261 486.964 183.754 487.8 183.416C490.188 182.377 491.82 181.265 493.81 180.081C494.287 179.791 496.317 179.742 496.158 179.09M485.173 189.916L490.148 187.282C490.944 187.91 487.601 189.481 485.173 189.916Z" fill="#B4B3B3"/>
+<path d="M330.507 167.998C331.502 170.463 330.547 172.976 329.233 175.369C328.835 176.045 328.159 176.674 328.955 177.495C330.029 178.583 327.96 179.404 327.124 180.734C325.969 180.854 324.656 181.652 323.104 181.289C322.149 181.048 322.348 180.323 322.626 179.912C322.825 179.598 324.218 179.356 324.497 179.018C327.442 175.272 327.641 170.971 325.173 167.128C324.497 166.089 324.218 165.292 324.099 164.084C322.785 165.099 323.343 165.969 324.099 166.983C325.492 168.868 324.576 170.874 325.014 172.856C325.333 174.475 325.85 176.384 324.178 177.616C321.273 177.133 318.925 179.09 317.492 177.737L322.825 174.281C322.228 170.632 318.527 167.225 318.606 164.132C318.646 162.126 317.253 160.604 314.984 159.178L317.89 153.572C319.044 151.373 319.84 149.246 319.522 146.926C319.203 144.606 320.795 142.625 323.621 141.078L321.472 140.087C322.626 138.589 320.915 136.922 321.392 135.448C321.87 133.901 327.164 133.659 328.756 134.578C331.422 136.124 330.825 139.024 334.208 140.474C329.711 141.876 335.243 144.389 330.825 149.439C328.915 151.638 329.313 153.475 330.626 155.674C331.78 157.559 331.661 159.685 333.213 161.498L329.472 163.431C329.114 165.074 330.029 166.548 330.586 167.95L330.507 167.998Z" fill="#3C532F"/>
+<path d="M248.12 275.848C248.638 277.443 246.21 278.7 246.727 280.319C245.971 280.681 244.299 282.107 243.503 281.165C242.07 279.521 244.14 277.564 244.538 275.727C243.066 276.452 239.961 276.912 239.324 275.945L243.463 272.344L239.842 261.832L234.588 259.174L236.817 250.45C237.374 248.275 239.603 246.439 239.165 244.312L236.976 246.076C235.702 245.811 235.105 245.086 235.265 244.361C235.981 241.509 236.061 238.827 236.22 235.879L239.364 234.67C238.926 231.77 239.961 229.136 242.946 227.155C243.066 227.082 243.185 226.841 243.265 226.72C244.299 226.382 246.648 225.874 247.842 226.599C251.583 228.871 251.623 232.326 248.996 235.202C250.906 235.854 254.608 236.193 254.847 237.546C255.722 242.307 256.2 246.971 257.513 251.634C258.071 253.592 257.155 254.945 255.762 256.468C254.687 257.652 255.722 259.392 255.682 260.721L250.866 261.711C251.105 267.028 246.886 271.74 248.2 275.824L248.12 275.848Z" fill="#3C532F"/>
+<path d="M508.098 170.801C510.088 176.359 507.7 181.265 507.939 182.038C508.337 183.246 506.227 185.735 504.038 185.204C501.491 184.6 503.202 182.376 503.441 181.313C504.794 175.368 500.576 170.704 500.854 165.098C499.74 165.726 499.302 166.621 499.382 167.515C499.66 170.173 499.262 172.517 498.984 175.175C498.904 175.828 500.377 177.084 499.302 177.785C496.954 179.332 490.705 181.651 489.63 180.612C489.352 180.322 489.232 179.742 489.79 179.38L493.372 176.987C491.819 172.179 493.73 167.104 491.859 162.512C490.028 162.053 488.476 161.425 488.197 160.023C487.561 156.689 487.362 153.571 488.715 150.285C489.551 148.279 488.954 145.935 490.745 144.122C491.74 143.108 494.526 143.108 496.635 142.793C496.476 141.198 495.322 139.579 496.317 138.033C497.193 136.728 500.178 136.68 501.77 137.09C504.834 137.912 505.471 141.827 502.964 143.204C507.143 146.297 509.929 145.186 511.6 150.188C512.834 153.958 513.869 157.583 512.954 161.425C512.277 164.301 510.645 166.621 507.78 165.436C507.421 167.2 507.421 168.965 508.098 170.825V170.801ZM507.66 156.664L507.541 163.189C509.332 162.682 509.093 158.525 507.66 156.664Z" fill="#3C532F"/>
+<path d="M308.617 166.403H277.254V226.213H308.617V166.403Z" fill="white"/>
+</svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LLAMADA ÁMBAR ============ -->
+<section class="cta">
+  <div class="wrap">
+    <h2 class="split">¿Tienes un trámite? Escríbenos.</h2>
+    <div class="btns reveal"><a class="btn btn--dark" data-wa="Hola, tengo un trámite y quiero información." href="#">Abrir WhatsApp <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>Avalúo bancario &nbsp;■&nbsp; Avalúo comercial &nbsp;■&nbsp; Avalúo para escriturar &nbsp;■&nbsp; Herencias &nbsp;■&nbsp; Peritajes judiciales &nbsp;■&nbsp; Predial &nbsp;■&nbsp; Proyecto arquitectónico &nbsp;■&nbsp; Remodelación &nbsp;■&nbsp; Construcción &nbsp;■&nbsp; Gestorías &nbsp;■&nbsp; Avalúo bancario &nbsp;■&nbsp; Avalúo comercial &nbsp;■&nbsp; Avalúo para escriturar &nbsp;■&nbsp; Herencias &nbsp;■&nbsp; Peritajes judiciales &nbsp;■&nbsp; Predial &nbsp;■&nbsp; Proyecto arquitectónico &nbsp;■&nbsp; Remodelación &nbsp;■&nbsp; Construcción &nbsp;■&nbsp; Gestorías &nbsp;■&nbsp; </div></div>
+</section>
+
+<!-- ============ (05) PREGUNTAS FRECUENTES ============ -->
+<section class="section" id="preguntas">
+  <div class="wrap">
+    <p class="label reveal">(05) Preguntas frecuentes</p>
+    <div class="faq-grid">
+      <div>
+        <h2 class="h2 split" style="font-size:clamp(40px,4.6vw,60px)">Lo que siempre nos preguntan.</h2>
+        <div class="btns reveal"><a class="btn btn--line" data-wa="Hola, tengo una duda sobre un avalúo." href="#">Escríbenos tu duda <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="faq-list reveal" id="faqList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ (06) ALIADOS ============ -->
+<section class="section allies" id="aliados">
+  <div class="wrap">
+    <p class="label reveal">(06) Inmobiliarias · Notarías · Juzgados</p>
+    <h2 class="h2 split">Un valuador para tus operaciones.</h2>
+    <p class="lead reveal" style="max-width:40ch">Trabajamos con inmobiliarias, notarías y despachos jurídicos que necesitan dictámenes de valor con sustento técnico y entregas puntuales.</p>
+    <div class="btns reveal"><a class="btn btn--amber" data-wa="Hola, escribo de [inmobiliaria / notaría / despacho] y quiero trabajar con AFE." href="#">Contacto para aliados <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <button class="toggle reveal" aria-expanded="false" aria-controls="allyMore">Ver lo que ofrecemos <span class="plus"></span></button>
+    <div class="more" id="allyMore"><div><div class="more-inner">
+      <ul class="ally-list">
+        <li><b>A-01</b><span>Avalúos comerciales para fijar precios de cartera.</span></li>
+        <li><b>A-02</b><span>Avalúos para escrituración y para sucesiones.</span></li>
+        <li><b>A-03</b><span>Peritajes en valuación para juicios, con el formato del expediente.</span></li>
+        <li><b>A-04</b><span>Kit para inmobiliarias: ficha de servicios y documentos listos para compartir con sus clientes.</span></li>
+        <li><b>A-05</b><span>Documentos con folio consecutivo y verificación, para evitar copias.</span></li>
+      </ul>
+      <p class="creds">M.V.I. Arq. Efigenia Altamirano Figueroa · Cédula <span class="pending" style="color:var(--carbon)">[a confirmar]</span> · Registro de perito <span class="pending" style="color:var(--carbon)">[a confirmar]</span></p>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ============ (07) CONTACTO ============ -->
+<section class="section contact" id="contacto" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="label reveal">(07) Contacto</p>
+    <div class="contact-grid">
+      <div>
+        <h2 class="h2 split" style="font-size:clamp(48px,7vw,96px)">Hablemos de tu inmueble.</h2>
+        <div class="btns reveal"><a class="btn btn--amber" data-wa="Hola, quiero información sobre un avalúo." href="#">Abrir WhatsApp <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="data reveal">
+        <div><b>WhatsApp</b><a data-wa="Hola, quiero información sobre un avalúo." href="#">777 564 3931</a><br><a data-wa-num="527775633934" data-wa="Hola, quiero información sobre un avalúo." href="#">777 563 3934</a></div>
+        <div><b>Dirección</b>Av. Cuauhtémoc #137, Local 11, Plaza "El Árbol", Col. Chapultepec, Cuernavaca, Morelos.</div>
+        <div><b>Horario</b>Lunes a viernes, 9:30 a 17:00 h</div>
+        <div><b>Correo</b><a href="mailto:contacto@grupoafe.mx">contacto@grupoafe.mx</a></div>
+      </div>
+    </div>
+    <div class="map reveal">
+      <div class="map-fallback"><span>Plaza "El Árbol" · Av. Cuauhtémoc #137, Col. Chapultepec, Cuernavaca</span></div>
+      <iframe title="Ubicación de AFE en Plaza El Árbol, Cuernavaca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Av.+Cuauht%C3%A9moc+137+Plaza+El+%C3%81rbol+Chapultepec+Cuernavaca+Morelos&output=embed"></iframe>
+    </div>
+    <div class="btns reveal" style="margin-top:24px"><a class="btn btn--light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.+Cuauht%C3%A9moc+137+Plaza+El+%C3%81rbol+Chapultepec+Cuernavaca+Morelos">Cómo llegar <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <footer class="footer">
+      <span class="logo logo--light"><svg role="img" aria-label="AFE Arquitectura y Valuación" width="100%" viewBox="0 0 124 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.8481 31.6711H20.5582H16.0021H14.3574V62.6311H20.5582V37.872H29.8481V31.6711Z" fill="#78816D"/>
+<path d="M51.6507 56.4302H36.0044V62.6311H51.6507V56.4302Z" fill="#DADBD6"/>
+<path d="M51.6507 31.6711H36.0044V37.872H51.6507V31.6711Z" fill="#DADBD6"/>
+<path d="M32.4258 0L0.577637 28.2484V62.6311H6.77836V50.2071H58.0733V62.6311H64.274V29.093L32.4258 0ZM58.0733 44.0284H6.77836V31.6489L32.3592 8.42341L58.0733 31.7823V44.0284Z" fill="#3C532F"/>
+<path d="M94.0775 29.0042L94.0331 34.116H77.0978V43.8507H92.4329V48.9181H77.0978V62.7645H71.4082V29.0042H94.0775Z" fill="#3C532F"/>
+<path d="M123.259 29.0042V34.116H104.835V43.2728H121.325V48.3402H104.835V57.6526H123.837V62.7645H99.145V29.0042H123.259Z" fill="#3C532F"/>
+<path d="M3.33373 72.4991H1.33349L1.00012 73.3437H0L1.86689 69.032H2.867L4.71167 73.3437H3.6671L3.33373 72.4991ZM3.00035 71.7212L2.33361 70.0543L1.64464 71.7212H3.00035Z" fill="#667356"/>
+<path d="M9.62353 73.3437L8.93456 72.1213H7.93444V73.3437H6.95654V69.032H8.82343C9.9569 69.032 10.6014 69.5654 10.6014 70.5211C10.6014 71.1878 10.3125 71.6768 9.80132 71.9213L10.7125 73.3437H9.6013H9.62353ZM7.95666 71.2989H8.84565C9.37905 71.2989 9.6902 71.0545 9.6902 70.5655C9.6902 70.0766 9.37905 69.8543 8.84565 69.8543H7.95666V71.3212V71.2989Z" fill="#667356"/>
+<path d="M17.2019 73.8549C16.8686 74.1438 16.4019 74.3216 15.9796 74.3216C15.4017 74.3216 14.8906 73.966 14.6016 73.3659C13.3126 73.3437 12.3569 72.388 12.3569 71.1656C12.3569 69.9432 13.3571 68.9875 14.6683 68.9875C15.9796 68.9875 16.9797 69.921 16.9797 71.1656C16.9797 72.1213 16.3796 72.8992 15.5129 73.2326C15.6907 73.4326 15.8907 73.566 16.0907 73.566C16.2907 73.566 16.5797 73.4326 16.8464 73.2326L17.2019 73.8771V73.8549ZM14.6905 72.5436C15.4017 72.5436 16.0018 71.9435 16.0018 71.1879C16.0018 70.4322 15.424 69.8543 14.6905 69.8543C13.9571 69.8543 13.3571 70.4322 13.3571 71.1879C13.3571 71.9435 13.9571 72.5436 14.6905 72.5436Z" fill="#667356"/>
+<path d="M20.78 72.5436C21.3579 72.5436 21.7357 72.1657 21.7357 71.5434V69.032H22.7136V71.5434C22.7136 72.6769 21.9579 73.3881 20.78 73.3881C19.6021 73.3881 18.8242 72.6769 18.8242 71.5434V69.032H19.8021V71.5434C19.8021 72.1657 20.2022 72.5436 20.78 72.5436Z" fill="#667356"/>
+<path d="M25.7806 69.032V73.3437H24.8027V69.032H25.7806Z" fill="#667356"/>
+<path d="M31.137 69.032V69.8543H29.8258V73.3437H28.8479V69.8543H27.5366V69.032H31.137Z" fill="#667356"/>
+<path d="M36.1819 69.032V69.8321H33.8705V70.7656H35.9374V71.5657H33.8705V72.5214H36.2485V73.3215H32.8926V69.0098H36.1819V69.032Z" fill="#667356"/>
+<path d="M40.2269 69.8321C39.4935 69.8321 38.9156 70.4099 38.9156 71.1656C38.9156 71.9213 39.4935 72.4991 40.2269 72.4991C40.6047 72.4991 41.0492 72.2991 41.3382 71.988L41.916 72.6103C41.4715 73.077 40.8048 73.3881 40.1825 73.3881C38.8934 73.3881 37.9155 72.4325 37.9155 71.1879C37.9155 69.9432 38.9156 69.0098 40.2047 69.0098C40.827 69.0098 41.4715 69.2765 41.8938 69.721L41.3382 70.41C41.0492 70.0766 40.627 69.8543 40.2269 69.8543V69.8321Z" fill="#667356"/>
+<path d="M46.9168 69.032V69.8543H45.6056V73.3437H44.6277V69.8543H43.3164V69.032H46.9168Z" fill="#667356"/>
+<path d="M50.5393 72.5436C51.1171 72.5436 51.4949 72.1657 51.4949 71.5434V69.032H52.4728V71.5434C52.4728 72.6769 51.7172 73.3881 50.5393 73.3881C49.3614 73.3881 48.5835 72.6769 48.5835 71.5434V69.032H49.5614V71.5434C49.5614 72.1657 49.9614 72.5436 50.5393 72.5436Z" fill="#667356"/>
+<path d="M57.229 73.3437L56.54 72.1213H55.5399V73.3437H54.562V69.032H56.4289C57.5624 69.032 58.2069 69.5654 58.2069 70.5211C58.2069 71.1878 57.918 71.6768 57.4068 71.9213L58.318 73.3437H57.2068H57.229ZM55.5621 71.2989H56.4511C56.9845 71.2989 57.2957 71.0545 57.2957 70.5655C57.2957 70.0766 56.9845 69.8543 56.4511 69.8543H55.5621V71.3212V71.2989Z" fill="#667356"/>
+<path d="M63.1184 72.4991H61.1182L60.7848 73.3437H59.7847L61.6516 69.032H62.6517L64.4963 73.3437H63.4518L63.1184 72.4991ZM62.8072 71.7212L62.1405 70.0543L61.4515 71.7212H62.8072Z" fill="#667356"/>
+<path d="M71.3193 71.9435V73.3437H70.3414V71.9657L68.7412 69.032H69.7191L70.8303 70.9656L71.8971 69.032H72.875L71.2971 71.9435H71.3193Z" fill="#667356"/>
+<path d="M78.2316 69.032L79.4095 72.2769L80.5874 69.032H81.5875L79.8762 73.3437H78.8761L77.187 69.032H78.2316Z" fill="#667356"/>
+<path d="M85.8103 72.4991H83.81L83.4767 73.3437H82.4766L84.3434 69.032H85.3436L87.1882 73.3437H86.1437L85.8103 72.4991ZM85.4991 71.7212L84.8324 70.0543L84.1434 71.7212H85.4991Z" fill="#667356"/>
+<path d="M89.8548 69.032V72.4991H91.6995V73.3437H88.877V69.032H89.8548Z" fill="#667356"/>
+<path d="M95.3889 72.5436C95.9667 72.5436 96.3446 72.1657 96.3446 71.5434V69.032H97.3225V71.5434C97.3225 72.6769 96.5668 73.3881 95.3889 73.3881C94.211 73.3881 93.4331 72.6769 93.4331 71.5434V69.032H94.411V71.5434C94.411 72.1657 94.811 72.5436 95.3889 72.5436Z" fill="#667356"/>
+<path d="M102.145 72.4991H100.145L99.8116 73.3437H98.8115L100.678 69.032H101.679L103.523 73.3437H102.479L102.145 72.4991ZM101.834 71.7212L101.167 70.0543L100.478 71.7212H101.834Z" fill="#667356"/>
+<path d="M107.079 69.8321C106.346 69.8321 105.768 70.4099 105.768 71.1656C105.768 71.9213 106.346 72.4991 107.079 72.4991C107.457 72.4991 107.902 72.2991 108.191 71.988L108.769 72.6103C108.324 73.077 107.657 73.3881 107.035 73.3881C105.746 73.3881 104.768 72.4325 104.768 71.1879C104.768 69.9432 105.768 69.0098 107.057 69.0098C107.68 69.0098 108.324 69.2765 108.746 69.721L108.191 70.41C107.902 70.0766 107.479 69.8543 107.079 69.8543V69.8321Z" fill="#667356"/>
+<path d="M111.569 69.032V73.3437H110.591V69.032H111.569Z" fill="#667356"/>
+<path d="M118.058 71.1879C118.058 72.4325 117.058 73.3882 115.747 73.3882C114.436 73.3882 113.436 72.4325 113.436 71.1879C113.436 69.9433 114.436 69.0098 115.747 69.0098C117.058 69.0098 118.058 69.9433 118.058 71.1879ZM114.436 71.1879C114.436 71.9436 115.036 72.5437 115.769 72.5437C116.503 72.5437 117.08 71.9436 117.08 71.1879C117.08 70.4322 116.503 69.8544 115.769 69.8544C115.036 69.8544 114.436 70.4322 114.436 71.1879ZM116.747 67.9652L115.969 68.632H115.214L115.858 67.6318L116.747 67.9652Z" fill="#667356"/>
+<path d="M120.814 69.032L122.903 71.8102V69.032H123.837V73.3437H122.948L120.859 70.5878V73.3437H119.925V69.032H120.814Z" fill="#667356"/>
+</svg></span>
+      <span>AFE Arquitectura y Valuación · © 2026</span>
+      <a href="#" style="opacity:.7">Aviso de privacidad</a>
+    </footer>
+  </div>
+</section>
+</main>
+
+<a class="wa-float" id="waFloat" data-wa="Hola, quiero información sobre un avalúo." href="#" aria-label="Escríbenos por WhatsApp">
+  <span class="circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span>¿Dudas? Escríbenos</span>
+</a>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — cambia aquí el número de WhatsApp (con 52 y sin espacios)
+   ========================================================= */
+const WHATSAPP = '527775643931'; // número principal (777 564 3931)
+
+/* ----- Contenido de la guía de trámites ----- */
+const TRAMITES = [
+  { opcion:'Comprar', hint:'Con crédito o hipoteca', nombre:'Avalúo bancario', quien:'Lo pide: Infonavit, Fovissste o el banco',
+    desc:'Es el avalúo que exige la institución para darte un crédito. Garantiza que la casa vale lo que te van a prestar.',
+    detalle:[['Quién lo hace','Un valuador de una Unidad de Valuación autorizada. En Infonavit eliges una del directorio oficial o la gestiona la constructora.'],['Vigencia','6 meses. Si el crédito no se firma en ese plazo, pueden pedir uno nuevo.']],
+    nota:'A confirmar con AFE: si emiten este avalúo directamente o te orientan con la documentación.',
+    wa:'Hola, voy a comprar con crédito y necesito un avalúo.' },
+  { opcion:'Vender', hint:'Saber cuánto vale', nombre:'Avalúo comercial', quien:'Lo pides tú',
+    desc:'Es el valor real de mercado de tu inmueble, hecho por un perito independiente.',
+    detalle:[['Para qué sirve','Poner precio de venta, negociar una compra, repartir bienes entre socios o familia, o saber cuánto vale tu patrimonio.'],['Cuándo','Cuando quieras. No necesitas tener un trámite abierto.']],
+    wa:'Hola, quiero saber cuánto vale mi inmueble.' },
+  { opcion:'Escriturar', hint:'Compra o donación', nombre:'Avalúo para escriturar', quien:'Lo piden: la notaría y el municipio',
+    desc:'Con él la notaría calcula el impuesto de adquisición (ISABI) cuando compras, recibes una donación o heredas.',
+    detalle:[['Cómo se calcula','En Morelos, el impuesto se calcula sobre el valor más alto entre el catastral, el de la operación y el avalúo de un perito autorizado.'],['También sirve','Para actualizar tu predial si construiste, o si crees que te cobran de más.']],
+    nota:'A confirmar con AFE: padrones de peritos en los que está inscrita.',
+    wa:'Hola, necesito un avalúo para escriturar.' },
+  { opcion:'Heredar', hint:'Repartir bienes', nombre:'Avalúo para herencias', quien:'Lo pide: el notario o el juez',
+    desc:'Es el avalúo de los inmuebles de una herencia. Con él se hace el inventario y se reparten los bienes.',
+    detalle:[['Ante quién','Ante notario si la sucesión es sin conflicto, o ante un juez si es por juicio.']],
+    wa:'Hola, necesito un avalúo para una herencia.' },
+  { opcion:'Juicio', hint:'Divorcio o embargo', nombre:'Avalúo judicial', quien:'Lo pide: el juzgado o tu abogado',
+    desc:'Es un avalúo que se presenta como prueba en un juicio. El perito lo entrega por escrito al juzgado.',
+    detalle:[['Casos comunes','Divorcios con reparto de bienes, juicios de copropiedad, embargos, remates e indemnizaciones.'],['Formato','Lo entregamos con el formato del expediente: juicio, actor, asunto y número.']],
+    wa:'Hola, necesito un peritaje para un juicio.' },
+  { opcion:'Predial', hint:'Revisar el valor', nombre:'Avalúo catastral', quien:'Lo revisa: el catastro municipal',
+    desc:'Sirve para que el municipio actualice el valor de tu inmueble en la boleta del predial.',
+    detalle:[['Cuándo conviene','Si construiste o ampliaste, o si crees que el valor con el que te cobran es demasiado alto.']],
+    wa:'Hola, quiero revisar el valor de mi predial.' },
+];
+
+const SERVICIOS = [
+  ['Avalúos','Comerciales, fiscales, para herencias y judiciales. Te decimos cuál necesitas.'],
+  ['Peritajes','Dictámenes de valor para juzgados, con el formato que pide cada expediente.'],
+  ['Proyecto arquitectónico','Diseñamos tu casa o local y hacemos los planos que te piden en trámites y avalúos.'],
+  ['Remodelación','Ampliaciones, segundos pisos y mejoras, con proyecto y presupuesto claro.'],
+  ['Construcción','Construimos desde cero, con supervisión de obra.'],
+  ['Gestorías','Tramitamos por ti licencias de construcción, alineamiento y número oficial, y lo que necesite tu escrituración.'],
+];
+
+const FAQ = [
+  ['¿Cuánto cuesta un avalúo?','Depende del tipo de avalúo, del tamaño del inmueble y de su ubicación. Escríbenos con esos datos y te enviamos tu cotización.'],
+  ['¿Cuánto dura vigente?','Para trámites, 6 meses desde su fecha, siempre que el inmueble no cambie.'],
+  ['¿El avalúo es el precio al que debo vender?','No. Es una referencia técnica del valor. El precio final lo acuerdan comprador y vendedor.'],
+  ['¿Tengo que estar presente en la visita?','Sí, o alguien que nos abra y nos deje recorrer todo el inmueble.'],
+  ['¿Qué pasa si no tengo planos?','Los podemos elaborar nosotros, con un costo adicional.'],
+  ['¿Me sirve el mismo avalúo para el banco y para la notaría?','No siempre. Cada institución pide un tipo distinto. Pregunta antes de pagar.'],
+  ['¿Trabajan fuera de Cuernavaca?','Sí. Trabajamos en todo el estado de Morelos.'],
+];
+
+/* ----- Utilidades ----- */
+const ARROW = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function bindWA(root=document){
+  root.querySelectorAll('[data-wa]').forEach(a=>{a.href=a.dataset.waNum?`https://wa.me/${a.dataset.waNum}?text=${encodeURIComponent(a.dataset.wa)}`:waLink(a.dataset.wa);a.target='_blank';a.rel='noopener';});
+}
+function bindToggles(root=document){
+  root.querySelectorAll('[aria-controls]').forEach(btn=>{
+    const panel=document.getElementById(btn.getAttribute('aria-controls'));
+    if(!panel||!panel.classList.contains('more')||btn.dataset.bound) return;
+    btn.dataset.bound=1;
+    btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));panel.classList.toggle('is-open',!open);});
+  });
+}
+
+/* ----- Guía de trámites ----- */
+const choices=document.getElementById('choices'), body=document.getElementById('answerBody');
+function renderAnswer(i){
+  const t=TRAMITES[i];
+  const rows=t.detalle.map(([k,v])=>`<li><b>${k}</b><span>${v}</span></li>`).join('');
+  body.innerHTML=`
+    <p class="kicker">Necesitas un</p>
+    <h3>${t.nombre}</h3>
+    <span class="who">${t.quien}</span>
+    <p class="desc">${t.desc}</p>
+    <div class="btns"><a class="btn btn--amber" data-wa="${t.wa}" href="#">Preguntar por WhatsApp ${ARROW}</a></div>
+    <button class="toggle" aria-expanded="true" aria-controls="ansMore">Ver detalle <span class="plus"></span></button>
+    <div class="more is-open" id="ansMore"><div><div class="more-inner"><ul>${rows}</ul>${t.nota?`<p class="note">${t.nota}</p>`:''}</div></div></div>`;
+  bindWA(body); bindToggles(body);
+}
+TRAMITES.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.className='choice'; b.setAttribute('role','tab'); b.innerHTML=`<b>${t.opcion}</b><span>${t.hint}</span><i aria-hidden="true"></i>`; b.setAttribute('aria-selected',i===0);
+  b.addEventListener('click',()=>{
+    choices.querySelectorAll('.choice').forEach(c=>c.setAttribute('aria-selected','false'));
+    b.setAttribute('aria-selected','true');
+    if(reduce){renderAnswer(i);return;}
+    body.classList.add('swap'); setTimeout(()=>{renderAnswer(i);body.classList.remove('swap');},260);
+  });
+  choices.appendChild(b);
+});
+renderAnswer(0);
+
+/* ----- Servicios y preguntas (acordeones) ----- */
+const svcList=document.getElementById('svcList');
+SERVICIOS.forEach(([n,d],i)=>{
+  svcList.insertAdjacentHTML('beforeend',`<div class="svc reveal"><button class="svc-head" aria-expanded="false" aria-controls="svc${i}"><span>${n}</span><span class="plus"></span></button><div class="more" id="svc${i}"><div><div class="more-inner"><p>${d}</p><a data-wa="Hola, quiero informes sobre ${n.toLowerCase()}." href="#">Preguntar por este servicio →</a></div></div></div></div>`);
+});
+const faqList=document.getElementById('faqList');
+FAQ.forEach(([q,a],i)=>{
+  faqList.insertAdjacentHTML('beforeend',`<div class="q"><button class="q-head" aria-expanded="${i===0}" aria-controls="faq${i}"><span>${q}</span><span class="plus"></span></button><div class="more${i===0?' is-open':''}" id="faq${i}"><div><div class="more-inner">${a}</div></div></div></div>`);
+});
+document.getElementById('svcIso').parentElement.style.setProperty('--r','0');
+svcList.addEventListener('mouseover',e=>{const h=e.target.closest('.svc');if(!h)return;const i=[...svcList.children].indexOf(h);document.querySelector('#svcIso svg').style.transform=`translate(${(i-2.5)*-14}px,${(i-2.5)*10}px) scale(${1+i*.04})`;});
+
+/* ----- Marquee ----- */
+bindWA(); bindToggles();
+
+/* ----- Títulos que entran palabra por palabra ----- */
+document.querySelectorAll('.split').forEach(el=>{
+  el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="transition-delay:${i*55}ms">${w}</span></span>`).join(' ');
+});
+
+/* ----- Aparición al hacer scroll ----- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal,.split').forEach(el=>io.observe(el));
+const steps=document.getElementById('steps');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)steps.style.setProperty('--line-p',1);}),{threshold:.3}).observe(steps);
+
+/* ----- Hero: las imágenes abren el espacio entre las palabras -----
+   Cada estado define [ancho, alto] en em para las 5 piezas (0 = cerrada) y qué imagen muestra la central. */
+const K=1; // escala de las piezas chicas
+/* La pieza central abre en cuadrado: c = lado en vh (se limita por el ancho de pantalla) */
+const HERO_STATES=[
+  {t:[[0,0],[0,0],[0,0],[0,0]], c:0, f:'final',   ms:1400},
+  {t:[[.9,1.15],[0,0],[.75,.95],[0,0]], c:30, f:'isotipo', ms:1300},
+  {t:[[.7,.9],[1.1,1.4],[.5,.62],[.9,1.2]], c:42, f:'iso', ms:1600},
+  {t:[[1.2,1.55],[.6,.78],[1.05,1.35],[.55,.7]], c:38, f:'plano', ms:1300},
+  {t:[[.5,.65],[1.05,1.35],[0,0],[.85,1.1]], c:46, f:'iso', ms:1600},
+];
+const hero=document.querySelector('.hero');
+const small=[...document.querySelectorAll('.tiles .tile:not(.tile--center)')];
+const center=document.getElementById('bigTile');
+let centerFrames=[...center.querySelectorAll('.frame')];
+/* Imágenes propias del hero: pon los archivos en assets/hero/ y escribe sus nombres aquí.
+   Se intercalan con el isotipo en la pieza central. Deben ser cuadradas (900 × 900 px está bien). */
+const HERO_IMAGES=['assets/hero/casas.jpg','assets/hero/estructura.jpg','assets/hero/isometrico.jpg','assets/hero/muro.jpg'];
+HERO_IMAGES.forEach((src,i)=>{center.insertAdjacentHTML('beforeend',`<span class="frame" data-f="foto${i}"><img src="${src}" alt=""></span>`);});
+centerFrames=[...center.querySelectorAll('.frame')];
+let fotoI=0;
+function setHero(st){
+  const mobile=matchMedia('(max-width:640px)').matches;
+  small.forEach((el,i)=>{const [w,h]=st.t[i]; el.style.width=w*K+'em'; el.style.height=h*K+'em'; el.style.margin=w?'0 .1em':'0';});
+  const side=st.f==='final'?'.62em':(mobile?`min(${st.c*.8}vh, 58vw)`:`min(${st.c}vh, ${st.c*.48}vw)`);
+  center.style.width=side; center.style.height=side; center.style.margin='0 .14em';
+  let f=st.f;
+  if(HERO_IMAGES.length && (f==='iso'||f==='plano')){ f='foto'+(fotoI++%HERO_IMAGES.length); }
+  centerFrames.forEach(fr=>fr.classList.toggle('on',fr.dataset.f===f));
+}
+if(reduce){ setHero(HERO_STATES[2]); }
+else{
+  hero.style.setProperty('--intro',0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hero.style.setProperty('--intro',1)));
+  let hi=0; setHero(HERO_STATES[0]);
+  const tick=()=>{ hi=(hi+1)%HERO_STATES.length; setHero(HERO_STATES[hi]); setTimeout(tick,HERO_STATES[hi].ms); };
+  setTimeout(tick,900);
+}
+addEventListener('scroll',()=>document.getElementById('waFloat').classList.toggle('show',scrollY>innerHeight*.9),{passive:true});
+
+/* ----- Navegación: se esconde al bajar y aparece al subir ----- */
+const nav=document.getElementById('nav'); let lastY=0;
+addEventListener('scroll',()=>{const y=scrollY; nav.classList.toggle('is-hidden',y>lastY&&y>200); nav.classList.toggle('is-solid',y>40); lastY=y;},{passive:true});
+
+/* ----- Menú móvil ----- */
+const mm=document.getElementById('mobileMenu'), mo=document.getElementById('menuOpen');
+const setMenu=open=>{mm.classList.toggle('is-open',open);mm.setAttribute('aria-hidden',!open);mo.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';};
+mo.addEventListener('click',()=>setMenu(true));
+document.getElementById('menuClose').addEventListener('click',()=>setMenu(false));
+mm.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+</script>
+</body>
+</html>

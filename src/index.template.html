@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFE Arquitectura y Valuación · Avalúos en Cuernavaca</title>
+<meta name="description" content="Avalúos, peritajes, arquitectura y trámites inmobiliarios en Cuernavaca, Morelos. Te explicamos qué avalúo necesitas y te atendemos por WhatsApp.">
+<meta name="theme-color" content="#FFFCFC">
+<link rel="icon" href="data:image/svg+xml,{{FAVICON}}">
+<!-- Tipografías: Montserrat (marca) y Satoshi (complementaria, Fontshare). Outfit es respaldo si Satoshi no carga. -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+<style>
+:root{
+  --olive:#3C532F; --dusty:#5A6749; --amber:#FFCC01; --snow:#FFFCFC; --whip:#FFF1D0; --carbon:#1A1B17;
+  --line:rgba(26,27,23,.14); --line-light:rgba(255,252,252,.22);
+  --display:'Montserrat',system-ui,sans-serif;
+  --body:'Satoshi','Outfit',system-ui,sans-serif;
+  --mono:'Satoshi','Outfit',system-ui,sans-serif; /* etiquetas: Satoshi Medium en mayúsculas, según la guía de identidad */
+  --wrap:1200px; --pad:clamp(20px,5vw,64px);
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--snow);color:var(--carbon);font-family:var(--body);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(96px,14vw,176px) 0}
+.label{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:16px;align-items:center}
+.label::after{content:"";height:1px;flex:1;background:currentColor;opacity:.25}
+.h2{font-family:var(--display);font-weight:800;font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;margin:28px 0 0}
+.lead{font-size:clamp(20px,2.2vw,24px);line-height:1.5;max-width:30ch;margin-top:28px;opacity:.82}
+.muted{opacity:.72}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 26px;border-radius:999px;font-family:var(--body);font-weight:500;font-size:18px;line-height:1;transition:transform .35s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translate(3px,-3px)}
+.btn:active{transform:scale(.97)}
+.btn--amber{background:var(--amber);color:var(--carbon)}
+.btn--amber:hover{background:#ffd633}
+.btn--dark{background:var(--carbon);color:var(--snow)}
+.btn--light{background:var(--snow);color:var(--carbon)}
+.btn--line{box-shadow:inset 0 0 0 1.5px currentColor}
+.btn--line:hover{background:var(--carbon);color:var(--snow);box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+
+/* "Ver más": se abre con grid 0fr → 1fr */
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.more>div{overflow:hidden}
+.more.is-open{grid-template-rows:1fr}
+.more-inner{padding-top:32px}
+.toggle{display:inline-flex;align-items:center;gap:12px;margin-top:32px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:10px 0;border-bottom:1.5px solid currentColor}
+.plus{position:relative;width:14px;height:14px;flex:none}
+.plus::before,.plus::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.plus::after{transform:rotate(90deg)}
+[aria-expanded="true"] .plus::after{transform:rotate(0)}
+
+/* Aparición al hacer scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.split.in .w>span{transform:none}
+
+/* Navegación */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:transform .45s var(--ease),background .3s,box-shadow .3s}
+.nav.is-hidden{transform:translateY(-100%)}
+.nav.is-solid{background:rgba(255,252,252,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;max-width:none}
+.nav .logo{width:96px}
+.nav-links{display:flex;gap:36px;font-weight:500;font-size:17px}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1.5px;background:currentColor;transition:right .35s var(--ease)}
+.nav-links a:hover::after{right:0}
+.menu-btn{display:none;width:48px;height:48px;border-radius:50%;background:var(--carbon);color:var(--snow);align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+.mobile-menu{position:fixed;inset:0;z-index:60;background:var(--carbon);color:var(--snow);padding:28px var(--pad);display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .6s var(--ease)}
+.mobile-menu.is-open{transform:none}
+.mobile-menu .top{display:flex;justify-content:space-between;align-items:center;height:56px}
+.mobile-menu nav{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.mobile-menu nav a{font-family:var(--display);font-weight:800;font-size:clamp(36px,10vw,56px);letter-spacing:-.03em;line-height:1.15}
+.mobile-menu .btn{margin-top:40px;align-self:flex-start}
+
+/* HERO */
+.hero{position:relative;background:var(--snow)}
+.hero-sticky{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.phrase{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,16px);padding:0 var(--pad);font-family:var(--display);font-weight:800;font-size:clamp(28px,3.9vw,62px);letter-spacing:-.04em;line-height:1}
+.phrase .word{transform:translateX(calc(var(--dir) * (1 - var(--intro,1)) * 40px));opacity:var(--intro,1);transition:transform 1.2s var(--ease),opacity 1.2s var(--ease)}
+.tiles{display:flex;align-items:center;justify-content:center;height:64vh}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile{position:relative;overflow:hidden;flex:none;width:0;height:0;margin:0;border-radius:2px;
+  transition:width 1s var(--ease),height 1s var(--ease),margin 1s var(--ease)}
+.tile .frame{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.tile .frame.on{opacity:1}
+.frame svg{position:absolute}
+.frame--iso{background:var(--whip)}
+.frame--iso svg{width:2.4em;left:50%;top:50%;transform:translate(-50%,-48%)}
+.tile--center .frame--iso svg{width:120%;left:50%;top:50%;transform:translate(-46%,-46%)}
+.frame--isotipo{background:var(--amber);display:grid;place-items:center}
+.frame--isotipo svg{position:static;width:58%;max-width:180px}
+.frame--plano{background:var(--olive);background-image:linear-gradient(var(--line-light) 1px,transparent 1px),linear-gradient(90deg,var(--line-light) 1px,transparent 1px);background-size:.25em .25em;display:grid;place-items:center}
+.frame--plano svg{position:static;width:56%;max-width:180px}
+.frame--dark{background:var(--carbon)}
+.frame--dark svg{width:2.2em;left:50%;top:50%;transform:translate(-50%,-50%)}
+.frame--final{background:var(--olive);display:grid;place-items:center}
+.frame--final svg{position:static;width:64%;max-width:180px}
+.hero-foot{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(28px,5vh,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero-foot h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.05}
+.hero-foot p{margin-top:12px;max-width:34ch;opacity:.75}
+.hero-foot .btns{margin-top:0}
+.hero-hint{position:absolute;top:calc(50% + clamp(70px,9vw,140px));left:0;right:0;text-align:center;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:calc(.5 - var(--p))}
+
+/* Presentación */
+.intro{background:var(--whip)}
+.intro-text{font-size:clamp(26px,3.4vw,42px);line-height:1.25;letter-spacing:-.015em;max-width:22ch;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.stat{border-top:1.5px solid var(--carbon);padding-top:20px}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(36px,4vw,56px);color:var(--olive);letter-spacing:-.03em;line-height:1.1}
+.stat span{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+.pending{background:rgba(255,204,1,.35);padding:0 4px;border-radius:3px}
+
+/* 01 Qué es */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,8vw,120px);align-items:end}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.fact{border-top:1.5px solid var(--carbon);padding-top:18px}
+.fact b{font-family:var(--display);font-weight:800;font-size:clamp(36px,4.6vw,60px);color:var(--olive);letter-spacing:-.03em;line-height:1}
+.fact p{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.7;margin-top:10px}
+.prose p+p{margin-top:18px}
+.prose{max-width:58ch}
+
+/* 02 Guía */
+.guide{background:var(--whip)}
+.choices{display:grid;grid-template-columns:repeat(6,1fr);margin-top:56px;background:var(--snow);border-radius:22px;padding:8px;box-shadow:0 1px 0 var(--line),0 12px 32px rgba(26,27,23,.06)}
+.choice{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 36px 16px 20px;text-align:left;border-radius:14px;transition:background .3s,color .3s}
+.choice+.choice::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:1px;background:var(--line);transition:opacity .3s}
+.choice b{font-weight:700;font-size:17px;letter-spacing:-.005em}
+.choice span{font-size:13.5px;line-height:1.35;opacity:.6}
+.choice i{position:absolute;right:16px;top:22px;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.45;transition:transform .35s var(--ease),opacity .3s}
+.choice:hover{background:var(--whip)}
+.choice:hover i{opacity:1}
+.choice[aria-selected="true"]{background:var(--carbon);color:var(--snow)}
+.choice[aria-selected="true"] span{opacity:.7}
+.choice[aria-selected="true"] i{transform:rotate(-45deg);opacity:1;border-color:var(--amber)}
+.choice[aria-selected="true"]::before,.choice[aria-selected="true"]+.choice::before{opacity:0}
+.answer{margin-top:24px;background:var(--snow);border-radius:32px;padding:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.answer .kicker{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.answer h3{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,64px);letter-spacing:-.035em;line-height:1;margin-top:14px}
+.answer .who{display:inline-block;margin-top:20px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;background:var(--whip);color:var(--olive);padding:8px 14px;border-radius:999px}
+.answer .desc{font-size:clamp(20px,2vw,23px);max-width:38ch;margin-top:24px}
+.answer ul{list-style:none;max-width:60ch}
+.answer li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:160px 1fr;gap:20px}
+.answer li b{font-family:var(--mono);font-weight:500;font-weight:400;font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.6;padding-top:5px}
+.note{margin-top:18px;font-size:15px;padding:14px 18px;background:var(--whip);border-radius:14px;max-width:60ch}
+.answer-body{transition:opacity .35s,transform .45s var(--ease)}
+.answer-body.swap{opacity:0;transform:translateY(12px)}
+.answer-iso{position:absolute;right:-50px;top:56px;width:min(36%,440px);pointer-events:none}
+.answer ul,.answer .note{position:relative;z-index:1}
+.docs{margin-top:24px;border-radius:32px;background:var(--carbon);color:var(--snow);padding:clamp(28px,4vw,48px)}
+.docs-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left}
+.docs-head h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.docs ol{list-style:none;counter-reset:d;columns:2;column-gap:48px}
+.docs li{counter-increment:d;padding:12px 0;border-top:1px solid var(--line-light);break-inside:avoid;display:flex;gap:16px}
+.docs li::before{content:counter(d,decimal-leading-zero);font-family:var(--mono);font-weight:500;font-size:13px;color:var(--amber);padding-top:3px}
+.circle{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--amber);color:var(--carbon)}
+
+/* 03 Cómo funciona */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);margin-top:72px;position:relative}
+.steps::before{content:"";position:absolute;top:0;left:0;height:1.5px;background:var(--carbon);width:calc(var(--line-p,0) * 100%);transition:width 1.6s var(--ease)}
+.step{padding-top:28px}
+.step .n{font-family:var(--display);font-weight:800;font-size:clamp(56px,6vw,88px);color:var(--olive);line-height:1;letter-spacing:-.04em}
+.step h3{font-family:var(--display);font-weight:700;font-size:23px;margin-top:16px;letter-spacing:-.01em}
+.step p{margin-top:10px;font-size:17px;opacity:.75}
+
+/* 04 Servicios */
+.services{background:var(--carbon);color:var(--snow)}
+.svc-grid{display:grid;grid-template-columns:1fr 420px;gap:clamp(40px,6vw,96px);margin-top:64px;align-items:start}
+.svc-list{border-bottom:1px solid var(--line-light)}
+.svc{border-top:1px solid var(--line-light)}
+.svc-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;text-align:left}
+.svc-head span:first-child{font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;transition:transform .4s var(--ease),color .3s}
+.svc-head:hover span:first-child{transform:translateX(10px);color:var(--amber)}
+.svc .more-inner{padding:0 0 28px;max-width:48ch;opacity:.8}
+.svc .more-inner a{display:inline-flex;gap:8px;margin-top:14px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);opacity:1}
+.svc-visual{position:sticky;top:120px;aspect-ratio:4/5;border-radius:28px;background:var(--whip);overflow:hidden;display:grid;place-items:center}
+.svc-visual svg{width:120%;max-width:none;transition:transform 1s var(--ease)}
+
+/* Llamada ámbar */
+.cta{background:var(--amber);overflow:hidden}
+.cta .wrap{padding-top:clamp(80px,10vw,128px);padding-bottom:clamp(80px,10vw,128px)}
+.cta h2{font-family:var(--display);font-weight:800;font-size:clamp(48px,8vw,120px);line-height:.92;letter-spacing:-.045em}
+.marquee{border-top:1.5px solid var(--carbon);padding:18px 0;white-space:nowrap;overflow:hidden;font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.marquee div{display:inline-block;animation:slide 40s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* 05 Preguntas */
+.faq-grid{display:grid;grid-template-columns:360px 1fr;gap:clamp(40px,7vw,112px);margin-top:28px}
+.faq-list{border-bottom:1px solid var(--line)}
+.q{border-top:1px solid var(--line)}
+.q-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;text-align:left;font-size:clamp(20px,2vw,23px);font-weight:500}
+.q .more-inner{padding:0 0 28px;max-width:56ch;opacity:.78}
+
+/* 06 Aliados */
+.allies{background:var(--olive);color:var(--snow)}
+.allies .toggle{color:var(--snow)}
+.ally-list{list-style:none;border-bottom:1px solid var(--line-light);max-width:760px}
+.ally-list li{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line-light)}
+.ally-list b{font-family:var(--mono);font-weight:500;font-weight:400;font-size:13px;color:var(--amber);padding-top:4px}
+.creds{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.65;margin-top:24px;line-height:1.7}
+
+/* 07 Contacto */
+.contact{background:var(--carbon);color:var(--snow)}
+.contact-grid{display:grid;grid-template-columns:1fr 440px;gap:clamp(40px,7vw,112px);margin-top:28px;align-items:end}
+.data div{padding:20px 0;border-top:1px solid var(--line-light)}
+.data a{border-bottom:1px solid var(--line-light)}
+.data b{display:block;font-family:var(--mono);font-weight:500;font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.map{position:relative;margin-top:72px;border-radius:28px;overflow:hidden;height:360px;background:#26271f}
+.map iframe{position:relative;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
+.map-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.6;background-image:linear-gradient(var(--line-light) 1px,transparent 1px),linear-gradient(90deg,var(--line-light) 1px,transparent 1px);background-size:32px 32px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:96px;padding:32px 0 40px;border-top:1px solid var(--line-light);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.footer .logo{width:96px}
+.logo--light path{fill:var(--snow)}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:999px;background:var(--carbon);color:var(--snow);font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(220%);transition:transform .6s var(--ease)}
+.wa-float.show{transform:none}
+
+/* Responsivo */
+@media (max-width:980px){
+  .nav-links,.nav .btn{display:none}
+  .menu-btn{display:flex}
+  .two,.svc-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .svc-visual{display:none}
+  .answer-iso{display:none}
+  .choices{grid-template-columns:repeat(3,1fr)}
+  .choice:nth-child(3n+1)::before{opacity:0}
+}
+@media (max-width:640px){
+  body{font-size:18px}
+  .hero{height:auto}
+  .hero-sticky{position:relative;height:auto;min-height:100svh;justify-content:flex-start;padding-top:128px}
+  .phrase{flex-direction:column;gap:14px;font-size:clamp(32px,10vw,52px)}
+  .tiles{height:48vh}
+  .hero-foot{position:relative;flex-direction:column;align-items:flex-start;padding-top:48px;opacity:1}
+  .hero-foot .btns{width:100%}
+  .hero-foot .btn{flex:1;justify-content:center}
+  .hero-hint{display:none}
+  .stats,.facts{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .answer li{grid-template-columns:1fr;gap:4px}
+  .docs ol{columns:1}
+  .choices{grid-template-columns:1fr 1fr}
+  .choice:nth-child(odd)::before{opacity:0}
+  .choice:nth-child(3n+1)::before{opacity:1}
+  .choice:nth-child(odd)::before{opacity:0}
+  .wa-float span{display:none}
+  .wa-float{padding:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal,.split .w>span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVEGACIÓN ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="AFE Arquitectura y Valuación, inicio">{{LOGO}}</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#tramites">Trámites</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--dark" data-wa="Hola, quiero información sobre un avalúo." href="#">WhatsApp {{ARROW}}</a>
+    <button class="menu-btn" id="menuOpen" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="top">
+    <span class="logo logo--light" style="width:88px">{{LOGO}}</span>
+    <button class="menu-btn" id="menuClose" aria-label="Cerrar menú" style="display:flex;background:var(--snow);color:var(--carbon)"><span style="box-shadow:none;transform:rotate(45deg)"></span></button>
+  </div>
+  <nav aria-label="Menú móvil">
+    <a href="#tramites">Trámites</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn btn--amber" data-wa="Hola, quiero información sobre un avalúo." href="#">Escríbenos por WhatsApp {{ARROW}}</a>
+</div>
+
+<main>
+<!-- ============ (00) HERO ============
+     Frase partida tipo PAC ■ NYC: las imágenes se abren entre las palabras, cambian de tamaño
+     y empujan el texto; luego se cierran en el isotipo. La secuencia está en HERO_STATES (JS). -->
+<section class="hero" id="inicio">
+  <div class="hero-sticky">
+    <div class="phrase" aria-label="Arquitectura y Valuación">
+      <span class="word" style="--dir:-1">ARQUITECTURA</span>
+      <span class="tiles" aria-hidden="true">
+        <span class="tile" data-t="1"><span class="frame frame--iso on">{{ISO}}</span></span>
+        <span class="tile" data-t="2"><span class="frame frame--dark on"><img src="{{IMG:muro}}" alt=""></span></span>
+        <span class="tile tile--center" id="bigTile">
+          <span class="frame frame--final on" data-f="final">{{ISOTIPO_LIGHT}}</span>
+          <span class="frame frame--isotipo" data-f="isotipo">{{ISOTIPO_DARK}}</span>
+          <span class="frame frame--iso" data-f="iso">{{ISO}}</span>
+          <span class="frame frame--plano" data-f="plano">{{ISOTIPO_LIGHT}}</span>
+        </span>
+        <span class="tile" data-t="4"><span class="frame frame--isotipo on">{{ISOTIPO_DARK}}</span></span>
+        <span class="tile" data-t="5"><span class="frame frame--dark on"><img src="{{IMG:estructura}}" alt=""></span></span>
+      </span>
+      <span class="word" style="--dir:1">VALUACIÓN</span>
+    </div>
+    <div class="hero-foot">
+      <div>
+        <h1>Valuamos tu espacio.</h1>
+        <p>Avalúos, arquitectura y trámites inmobiliarios en Cuernavaca. Te explicamos cada paso.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn--amber" data-wa="Hola, quiero información sobre un avalúo." href="#">Cotiza por WhatsApp {{ARROW}}</a>
+        <a class="btn btn--line" href="#tramites">Conoce los trámites</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESENTACIÓN ============ -->
+<section class="section intro">
+  <div class="wrap">
+    <p class="label reveal">Sobre AFE</p>
+    <p class="intro-text reveal">Somos un despacho de arquitectura y valuación en Cuernavaca. Te decimos cuánto vale tu inmueble y te ayudamos con sus trámites.</p>
+    <button class="toggle reveal" aria-expanded="false" aria-controls="introMore">Conoce más <span class="plus"></span></button>
+    <div class="more" id="introMore"><div><div class="more-inner">
+      <div class="prose" style="max-width:62ch">
+        <p>AFE Arquitectura y Valuación lo dirige la M.V.I. Arq. Efigenia Altamirano Figueroa, Maestra en Valuación Inmobiliaria. Valuamos casas, departamentos, terrenos y locales para compraventas, créditos, herencias y juicios.</p>
+        <p>Además diseñamos, remodelamos, construimos y gestionamos los trámites de tu inmueble.</p>
+      </div>
+      <div class="stats" style="margin-top:48px">
+        <div class="stat"><b>+20</b><span>Años de experiencia</span></div>
+        <div class="stat"><b>+500</b><span>Avalúos realizados</span></div>
+        <div class="stat"><b>M.V.I.</b><span>Maestría en Valuación Inmobiliaria</span></div>
+      </div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ============ (01) QUÉ ES UN AVALÚO ============ -->
+<section class="section" id="que-es">
+  <div class="wrap">
+    <p class="label reveal">(01) Qué es un avalúo</p>
+    <div class="two">
+      <h2 class="h2 split">Un avalúo dice cuánto vale tu inmueble, hoy.</h2>
+      <div class="reveal">
+        <p style="font-size:clamp(20px,2vw,23px)">Lo hace un perito valuador después de visitar tu casa, terreno o local.</p>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><b>6 meses</b><p>Vigencia para trámites, si el inmueble no cambia</p></div>
+      <div class="fact"><b>1 visita</b><p>El perito mide, fotografía y revisa el inmueble</p></div>
+    </div>
+    <button class="toggle reveal" aria-expanded="false" aria-controls="queMore">Ver más <span class="plus"></span></button>
+    <div class="more" id="queMore"><div><div class="more-inner prose">
+      <p>Un avalúo es un dictamen técnico en el que un perito valuador calcula cuánto vale un inmueble en una fecha determinada. Para hacerlo lo visita, lo mide, revisa sus materiales y su estado, y lo compara con otros parecidos de la zona.</p>
+      <p>No es lo mismo que el precio de venta: el precio lo acuerdan comprador y vendedor. El avalúo es la referencia técnica que usan bancos, notarías, el municipio y los juzgados.</p>
+      <p>Para fines administrativos, un avalúo tiene una vigencia de 6 meses, siempre que el inmueble no cambie.</p>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ============ (02) GUÍA DE TRÁMITES ============ -->
+<section class="section guide" id="tramites">
+  <div class="wrap">
+    <p class="label reveal">(02) Guía de trámites</p>
+    <h2 class="h2 split">¿Qué necesitas hacer?</h2>
+    <p class="lead reveal">Elige tu caso y te decimos qué avalúo es, quién lo pide y qué llevar.</p>
+
+    <div class="choices reveal" role="tablist" aria-label="Elige tu situación" id="choices"></div>
+
+    <div class="answer reveal" role="tabpanel" id="answer" aria-live="polite">
+      <div class="answer-body" id="answerBody"></div>
+      <div class="answer-iso" aria-hidden="true">{{ISO}}</div>
+    </div>
+
+    <div class="docs reveal">
+      <button class="docs-head" aria-expanded="false" aria-controls="docsMore">
+        <h3>¿Qué papeles necesito?</h3>
+        <span class="circle"><span class="plus"></span></span>
+      </button>
+      <div class="more" id="docsMore"><div><div class="more-inner">
+        <ol>
+          <li>Identificación oficial del propietario</li>
+          <li>Copia completa de la escritura</li>
+          <li>Última boleta del predial</li>
+          <li>Última boleta del agua</li>
+          <li>Planos arquitectónicos (si no los tienes, los hacemos con costo extra)</li>
+          <li>Constancia de alineamiento y número oficial</li>
+          <li>Régimen de condominio, si es departamento o casa en condominio</li>
+        </ol>
+        <p style="margin-top:28px;opacity:.75;max-width:52ch">No te preocupes si te falta algún papel. Escríbenos y te decimos qué necesitas para tu caso.</p>
+        <div class="btns" style="margin-top:24px"><a class="btn btn--amber" data-wa="Hola, quiero saber qué documentos necesito para mi avalúo." href="#">Preguntar por WhatsApp {{ARROW}}</a></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ (03) CÓMO FUNCIONA ============ -->
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <p class="label reveal">(03) Cómo funciona</p>
+    <h2 class="h2 split">De un mensaje a tu avalúo.</h2>
+    <div class="steps" id="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Escríbenos</h3><p>Cuéntanos por WhatsApp qué trámite necesitas y dónde está el inmueble. Te decimos qué avalúo te sirve y cuánto cuesta.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Envía tus papeles</h3><p>Mándanos fotos o PDF de la escritura, el predial y lo demás. Si te falta algo, te orientamos.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Visitamos el inmueble</h3><p>El perito lo mide, lo fotografía y revisa su estado. Agendamos contigo el día y la hora.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Recibe tu avalúo</h3><p>Te entregamos el dictamen firmado y te explicamos el resultado. <span class="pending">Tiempo de entrega a confirmar.</span></p></div>
+    </div>
+    <div class="btns reveal"><a class="btn btn--amber" data-wa="Hola, quiero empezar mi trámite de avalúo." href="#">Empezar por WhatsApp {{ARROW}}</a></div>
+  </div>
+</section>
+
+<!-- ============ (04) SERVICIOS ============ -->
+<section class="section services" id="servicios">
+  <div class="wrap">
+    <p class="label reveal">(04) Servicios</p>
+    <h2 class="h2 split">Además de valuar, diseñamos y resolvemos tus trámites.</h2>
+    <div class="svc-grid">
+      <div class="svc-list" id="svcList"></div>
+      <div class="svc-visual reveal" aria-hidden="true"><span id="svcIso">{{ISO}}</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LLAMADA ÁMBAR ============ -->
+<section class="cta">
+  <div class="wrap">
+    <h2 class="split">¿Tienes un trámite? Escríbenos.</h2>
+    <div class="btns reveal"><a class="btn btn--dark" data-wa="Hola, tengo un trámite y quiero información." href="#">Abrir WhatsApp {{ARROW}}</a></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>{{MARQUEE}}</div></div>
+</section>
+
+<!-- ============ (05) PREGUNTAS FRECUENTES ============ -->
+<section class="section" id="preguntas">
+  <div class="wrap">
+    <p class="label reveal">(05) Preguntas frecuentes</p>
+    <div class="faq-grid">
+      <div>
+        <h2 class="h2 split" style="font-size:clamp(40px,4.6vw,60px)">Lo que siempre nos preguntan.</h2>
+        <div class="btns reveal"><a class="btn btn--line" data-wa="Hola, tengo una duda sobre un avalúo." href="#">Escríbenos tu duda {{ARROW}}</a></div>
+      </div>
+      <div class="faq-list reveal" id="faqList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ (06) ALIADOS ============ -->
+<section class="section allies" id="aliados">
+  <div class="wrap">
+    <p class="label reveal">(06) Inmobiliarias · Notarías · Juzgados</p>
+    <h2 class="h2 split">Un valuador para tus operaciones.</h2>
+    <p class="lead reveal" style="max-width:40ch">Trabajamos con inmobiliarias, notarías y despachos jurídicos que necesitan dictámenes de valor con sustento técnico y entregas puntuales.</p>
+    <div class="btns reveal"><a class="btn btn--amber" data-wa="Hola, escribo de [inmobiliaria / notaría / despacho] y quiero trabajar con AFE." href="#">Contacto para aliados {{ARROW}}</a></div>
+    <button class="toggle reveal" aria-expanded="false" aria-controls="allyMore">Ver lo que ofrecemos <span class="plus"></span></button>
+    <div class="more" id="allyMore"><div><div class="more-inner">
+      <ul class="ally-list">
+        <li><b>A-01</b><span>Avalúos comerciales para fijar precios de cartera.</span></li>
+        <li><b>A-02</b><span>Avalúos para escrituración y para sucesiones.</span></li>
+        <li><b>A-03</b><span>Peritajes en valuación para juicios, con el formato del expediente.</span></li>
+        <li><b>A-04</b><span>Kit para inmobiliarias: ficha de servicios y documentos listos para compartir con sus clientes.</span></li>
+        <li><b>A-05</b><span>Documentos con folio consecutivo y verificación, para evitar copias.</span></li>
+      </ul>
+      <p class="creds">M.V.I. Arq. Efigenia Altamirano Figueroa · Cédula <span class="pending" style="color:var(--carbon)">[a confirmar]</span> · Registro de perito <span class="pending" style="color:var(--carbon)">[a confirmar]</span></p>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ============ (07) CONTACTO ============ -->
+<section class="section contact" id="contacto" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="label reveal">(07) Contacto</p>
+    <div class="contact-grid">
+      <div>
+        <h2 class="h2 split" style="font-size:clamp(48px,7vw,96px)">Hablemos de tu inmueble.</h2>
+        <div class="btns reveal"><a class="btn btn--amber" data-wa="Hola, quiero información sobre un avalúo." href="#">Abrir WhatsApp {{ARROW}}</a></div>
+      </div>
+      <div class="data reveal">
+        <div><b>WhatsApp</b><a data-wa="Hola, quiero información sobre un avalúo." href="#">777 564 3931</a><br><a data-wa-num="527775633934" data-wa="Hola, quiero información sobre un avalúo." href="#">777 563 3934</a></div>
+        <div><b>Dirección</b>Av. Cuauhtémoc #137, Local 11, Plaza "El Árbol", Col. Chapultepec, Cuernavaca, Morelos.</div>
+        <div><b>Horario</b>Lunes a viernes, 9:30 a 17:00 h</div>
+        <div><b>Correo</b><a href="mailto:contacto@grupoafe.mx">contacto@grupoafe.mx</a></div>
+      </div>
+    </div>
+    <div class="map reveal">
+      <div class="map-fallback"><span>Plaza "El Árbol" · Av. Cuauhtémoc #137, Col. Chapultepec, Cuernavaca</span></div>
+      <iframe title="Ubicación de AFE en Plaza El Árbol, Cuernavaca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Av.+Cuauht%C3%A9moc+137+Plaza+El+%C3%81rbol+Chapultepec+Cuernavaca+Morelos&output=embed"></iframe>
+    </div>
+    <div class="btns reveal" style="margin-top:24px"><a class="btn btn--light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.+Cuauht%C3%A9moc+137+Plaza+El+%C3%81rbol+Chapultepec+Cuernavaca+Morelos">Cómo llegar {{ARROW}}</a></div>
+    <footer class="footer">
+      <span class="logo logo--light">{{LOGO}}</span>
+      <span>AFE Arquitectura y Valuación · © 2026</span>
+      <a href="#" style="opacity:.7">Aviso de privacidad</a>
+    </footer>
+  </div>
+</section>
+</main>
+
+<a class="wa-float" id="waFloat" data-wa="Hola, quiero información sobre un avalúo." href="#" aria-label="Escríbenos por WhatsApp">
+  <span class="circle">{{CHAT}}</span><span>¿Dudas? Escríbenos</span>
+</a>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — cambia aquí el número de WhatsApp (con 52 y sin espacios)
+   ========================================================= */
+const WHATSAPP = '527775643931'; // número principal (777 564 3931)
+
+/* ----- Contenido de la guía de trámites ----- */
+const TRAMITES = [
+  { opcion:'Comprar', hint:'Con crédito o hipoteca', nombre:'Avalúo bancario', quien:'Lo pide: Infonavit, Fovissste o el banco',
+    desc:'Es el avalúo que exige la institución para darte un crédito. Garantiza que la casa vale lo que te van a prestar.',
+    detalle:[['Quién lo hace','Un valuador de una Unidad de Valuación autorizada. En Infonavit eliges una del directorio oficial o la gestiona la constructora.'],['Vigencia','6 meses. Si el crédito no se firma en ese plazo, pueden pedir uno nuevo.']],
+    nota:'A confirmar con AFE: si emiten este avalúo directamente o te orientan con la documentación.',
+    wa:'Hola, voy a comprar con crédito y necesito un avalúo.' },
+  { opcion:'Vender', hint:'Saber cuánto vale', nombre:'Avalúo comercial', quien:'Lo pides tú',
+    desc:'Es el valor real de mercado de tu inmueble, hecho por un perito independiente.',
+    detalle:[['Para qué sirve','Poner precio de venta, negociar una compra, repartir bienes entre socios o familia, o saber cuánto vale tu patrimonio.'],['Cuándo','Cuando quieras. No necesitas tener un trámite abierto.']],
+    wa:'Hola, quiero saber cuánto vale mi inmueble.' },
+  { opcion:'Escriturar', hint:'Compra o donación', nombre:'Avalúo para escriturar', quien:'Lo piden: la notaría y el municipio',
+    desc:'Con él la notaría calcula el impuesto de adquisición (ISABI) cuando compras, recibes una donación o heredas.',
+    detalle:[['Cómo se calcula','En Morelos, el impuesto se calcula sobre el valor más alto entre el catastral, el de la operación y el avalúo de un perito autorizado.'],['También sirve','Para actualizar tu predial si construiste, o si crees que te cobran de más.']],
+    nota:'A confirmar con AFE: padrones de peritos en los que está inscrita.',
+    wa:'Hola, necesito un avalúo para escriturar.' },
+  { opcion:'Heredar', hint:'Repartir bienes', nombre:'Avalúo para herencias', quien:'Lo pide: el notario o el juez',
+    desc:'Es el avalúo de los inmuebles de una herencia. Con él se hace el inventario y se reparten los bienes.',
+    detalle:[['Ante quién','Ante notario si la sucesión es sin conflicto, o ante un juez si es por juicio.']],
+    wa:'Hola, necesito un avalúo para una herencia.' },
+  { opcion:'Juicio', hint:'Divorcio o embargo', nombre:'Avalúo judicial', quien:'Lo pide: el juzgado o tu abogado',
+    desc:'Es un avalúo que se presenta como prueba en un juicio. El perito lo entrega por escrito al juzgado.',
+    detalle:[['Casos comunes','Divorcios con reparto de bienes, juicios de copropiedad, embargos, remates e indemnizaciones.'],['Formato','Lo entregamos con el formato del expediente: juicio, actor, asunto y número.']],
+    wa:'Hola, necesito un peritaje para un juicio.' },
+  { opcion:'Predial', hint:'Revisar el valor', nombre:'Avalúo catastral', quien:'Lo revisa: el catastro municipal',
+    desc:'Sirve para que el municipio actualice el valor de tu inmueble en la boleta del predial.',
+    detalle:[['Cuándo conviene','Si construiste o ampliaste, o si crees que el valor con el que te cobran es demasiado alto.']],
+    wa:'Hola, quiero revisar el valor de mi predial.' },
+];
+
+const SERVICIOS = [
+  ['Avalúos','Comerciales, fiscales, para herencias y judiciales. Te decimos cuál necesitas.'],
+  ['Peritajes','Dictámenes de valor para juzgados, con el formato que pide cada expediente.'],
+  ['Proyecto arquitectónico','Diseñamos tu casa o local y hacemos los planos que te piden en trámites y avalúos.'],
+  ['Remodelación','Ampliaciones, segundos pisos y mejoras, con proyecto y presupuesto claro.'],
+  ['Construcción','Construimos desde cero, con supervisión de obra.'],
+  ['Gestorías','Tramitamos por ti licencias de construcción, alineamiento y número oficial, y lo que necesite tu escrituración.'],
+];
+
+const FAQ = [
+  ['¿Cuánto cuesta un avalúo?','Depende del tipo de avalúo, del tamaño del inmueble y de su ubicación. Escríbenos con esos datos y te enviamos tu cotización.'],
+  ['¿Cuánto dura vigente?','Para trámites, 6 meses desde su fecha, siempre que el inmueble no cambie.'],
+  ['¿El avalúo es el precio al que debo vender?','No. Es una referencia técnica del valor. El precio final lo acuerdan comprador y vendedor.'],
+  ['¿Tengo que estar presente en la visita?','Sí, o alguien que nos abra y nos deje recorrer todo el inmueble.'],
+  ['¿Qué pasa si no tengo planos?','Los podemos elaborar nosotros, con un costo adicional.'],
+  ['¿Me sirve el mismo avalúo para el banco y para la notaría?','No siempre. Cada institución pide un tipo distinto. Pregunta antes de pagar.'],
+  ['¿Trabajan fuera de Cuernavaca?','Sí. Trabajamos en todo el estado de Morelos.'],
+];
+
+/* ----- Utilidades ----- */
+const ARROW = `{{ARROW}}`;
+const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function bindWA(root=document){
+  root.querySelectorAll('[data-wa]').forEach(a=>{a.href=a.dataset.waNum?`https://wa.me/${a.dataset.waNum}?text=${encodeURIComponent(a.dataset.wa)}`:waLink(a.dataset.wa);a.target='_blank';a.rel='noopener';});
+}
+function bindToggles(root=document){
+  root.querySelectorAll('[aria-controls]').forEach(btn=>{
+    const panel=document.getElementById(btn.getAttribute('aria-controls'));
+    if(!panel||!panel.classList.contains('more')||btn.dataset.bound) return;
+    btn.dataset.bound=1;
+    btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));panel.classList.toggle('is-open',!open);});
+  });
+}
+
+/* ----- Guía de trámites ----- */
+const choices=document.getElementById('choices'), body=document.getElementById('answerBody');
+function renderAnswer(i){
+  const t=TRAMITES[i];
+  const rows=t.detalle.map(([k,v])=>`<li><b>${k}</b><span>${v}</span></li>`).join('');
+  body.innerHTML=`
+    <p class="kicker">Necesitas un</p>
+    <h3>${t.nombre}</h3>
+    <span class="who">${t.quien}</span>
+    <p class="desc">${t.desc}</p>
+    <div class="btns"><a class="btn btn--amber" data-wa="${t.wa}" href="#">Preguntar por WhatsApp ${ARROW}</a></div>
+    <button class="toggle" aria-expanded="true" aria-controls="ansMore">Ver detalle <span class="plus"></span></button>
+    <div class="more is-open" id="ansMore"><div><div class="more-inner"><ul>${rows}</ul>${t.nota?`<p class="note">${t.nota}</p>`:''}</div></div></div>`;
+  bindWA(body); bindToggles(body);
+}
+TRAMITES.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.className='choice'; b.setAttribute('role','tab'); b.innerHTML=`<b>${t.opcion}</b><span>${t.hint}</span><i aria-hidden="true"></i>`; b.setAttribute('aria-selected',i===0);
+  b.addEventListener('click',()=>{
+    choices.querySelectorAll('.choice').forEach(c=>c.setAttribute('aria-selected','false'));
+    b.setAttribute('aria-selected','true');
+    if(reduce){renderAnswer(i);return;}
+    body.classList.add('swap'); setTimeout(()=>{renderAnswer(i);body.classList.remove('swap');},260);
+  });
+  choices.appendChild(b);
+});
+renderAnswer(0);
+
+/* ----- Servicios y preguntas (acordeones) ----- */
+const svcList=document.getElementById('svcList');
+SERVICIOS.forEach(([n,d],i)=>{
+  svcList.insertAdjacentHTML('beforeend',`<div class="svc reveal"><button class="svc-head" aria-expanded="false" aria-controls="svc${i}"><span>${n}</span><span class="plus"></span></button><div class="more" id="svc${i}"><div><div class="more-inner"><p>${d}</p><a data-wa="Hola, quiero informes sobre ${n.toLowerCase()}." href="#">Preguntar por este servicio →</a></div></div></div></div>`);
+});
+const faqList=document.getElementById('faqList');
+FAQ.forEach(([q,a],i)=>{
+  faqList.insertAdjacentHTML('beforeend',`<div class="q"><button class="q-head" aria-expanded="${i===0}" aria-controls="faq${i}"><span>${q}</span><span class="plus"></span></button><div class="more${i===0?' is-open':''}" id="faq${i}"><div><div class="more-inner">${a}</div></div></div></div>`);
+});
+document.getElementById('svcIso').parentElement.style.setProperty('--r','0');
+svcList.addEventListener('mouseover',e=>{const h=e.target.closest('.svc');if(!h)return;const i=[...svcList.children].indexOf(h);document.querySelector('#svcIso svg').style.transform=`translate(${(i-2.5)*-14}px,${(i-2.5)*10}px) scale(${1+i*.04})`;});
+
+/* ----- Marquee ----- */
+bindWA(); bindToggles();
+
+/* ----- Títulos que entran palabra por palabra ----- */
+document.querySelectorAll('.split').forEach(el=>{
+  el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="transition-delay:${i*55}ms">${w}</span></span>`).join(' ');
+});
+
+/* ----- Aparición al hacer scroll ----- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal,.split').forEach(el=>io.observe(el));
+const steps=document.getElementById('steps');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)steps.style.setProperty('--line-p',1);}),{threshold:.3}).observe(steps);
+
+/* ----- Hero: las imágenes abren el espacio entre las palabras -----
+   Cada estado define [ancho, alto] en em para las 5 piezas (0 = cerrada) y qué imagen muestra la central. */
+const K=1; // escala de las piezas chicas
+/* La pieza central abre en cuadrado: c = lado en vh (se limita por el ancho de pantalla) */
+const HERO_STATES=[
+  {t:[[0,0],[0,0],[0,0],[0,0]], c:0, f:'final',   ms:1400},
+  {t:[[.9,1.15],[0,0],[.75,.95],[0,0]], c:30, f:'isotipo', ms:1300},
+  {t:[[.7,.9],[1.1,1.4],[.5,.62],[.9,1.2]], c:42, f:'iso', ms:1600},
+  {t:[[1.2,1.55],[.6,.78],[1.05,1.35],[.55,.7]], c:38, f:'plano', ms:1300},
+  {t:[[.5,.65],[1.05,1.35],[0,0],[.85,1.1]], c:46, f:'iso', ms:1600},
+];
+const hero=document.querySelector('.hero');
+const small=[...document.querySelectorAll('.tiles .tile:not(.tile--center)')];
+const center=document.getElementById('bigTile');
+let centerFrames=[...center.querySelectorAll('.frame')];
+/* Imágenes propias del hero: pon los archivos en assets/hero/ y escribe sus nombres aquí.
+   Se intercalan con el isotipo en la pieza central. Deben ser cuadradas (900 × 900 px está bien). */
+const HERO_IMAGES=['{{IMG:casas}}','{{IMG:estructura}}','{{IMG:isometrico}}','{{IMG:muro}}'];
+HERO_IMAGES.forEach((src,i)=>{center.insertAdjacentHTML('beforeend',`<span class="frame" data-f="foto${i}"><img src="${src}" alt=""></span>`);});
+centerFrames=[...center.querySelectorAll('.frame')];
+let fotoI=0;
+function setHero(st){
+  const mobile=matchMedia('(max-width:640px)').matches;
+  small.forEach((el,i)=>{const [w,h]=st.t[i]; el.style.width=w*K+'em'; el.style.height=h*K+'em'; el.style.margin=w?'0 .1em':'0';});
+  const side=st.f==='final'?'.62em':(mobile?`min(${st.c*.8}vh, 58vw)`:`min(${st.c}vh, ${st.c*.48}vw)`);
+  center.style.width=side; center.style.height=side; center.style.margin='0 .14em';
+  let f=st.f;
+  if(HERO_IMAGES.length && (f==='iso'||f==='plano')){ f='foto'+(fotoI++%HERO_IMAGES.length); }
+  centerFrames.forEach(fr=>fr.classList.toggle('on',fr.dataset.f===f));
+}
+if(reduce){ setHero(HERO_STATES[2]); }
+else{
+  hero.style.setProperty('--intro',0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hero.style.setProperty('--intro',1)));
+  let hi=0; setHero(HERO_STATES[0]);
+  const tick=()=>{ hi=(hi+1)%HERO_STATES.length; setHero(HERO_STATES[hi]); setTimeout(tick,HERO_STATES[hi].ms); };
+  setTimeout(tick,900);
+}
+addEventListener('scroll',()=>document.getElementById('waFloat').classList.toggle('show',scrollY>innerHeight*.9),{passive:true});
+
+/* ----- Navegación: se esconde al bajar y aparece al subir ----- */
+const nav=document.getElementById('nav'); let lastY=0;
+addEventListener('scroll',()=>{const y=scrollY; nav.classList.toggle('is-hidden',y>lastY&&y>200); nav.classList.toggle('is-solid',y>40); lastY=y;},{passive:true});
+
+/* ----- Menú móvil ----- */
+const mm=document.getElementById('mobileMenu'), mo=document.getElementById('menuOpen');
+const setMenu=open=>{mm.classList.toggle('is-open',open);mm.setAttribute('aria-hidden',!open);mo.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';};
+mo.addEventListener('click',()=>setMenu(true));
+document.getElementById('menuClose').addEventListener('click',()=>setMenu(false));
+mm.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+</script>
+</body>
+</html>
